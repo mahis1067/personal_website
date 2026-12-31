@@ -282,5 +282,63 @@
     "CSSU Orientation",
     "CCNA"
   ],
-  "previews": {}
+  "previews": {},
+  "cetaPhotos": [
+    {
+      "src": "/static/images/photos/CETA/web/ceta-01-1280.webp",
+      "small": "/static/images/photos/CETA/web/ceta-01-640.webp",
+      "width": 960,
+      "height": 1280,
+      "smallWidth": 480,
+      "alt": "CETA team of four presenting recommendations in a lecture hall"
+    },
+    {
+      "src": "/static/images/photos/CETA/web/ceta-02-1280.webp",
+      "small": "/static/images/photos/CETA/web/ceta-02-640.webp",
+      "width": 1280,
+      "height": 960,
+      "smallWidth": 640,
+      "alt": "CETA team presenting to the audience in a lecture hall"
+    },
+    {
+      "src": "/static/images/photos/CETA/web/ceta-03-1280.webp",
+      "small": "/static/images/photos/CETA/web/ceta-03-640.webp",
+      "width": 1280,
+      "height": 853,
+      "smallWidth": 640,
+      "alt": "CETA team of four seated together at a table"
+    },
+    {
+      "src": "/static/images/photos/CETA/web/ceta-04-1280.webp",
+      "small": "/static/images/photos/CETA/web/ceta-04-640.webp",
+      "width": 960,
+      "height": 1280,
+      "smallWidth": 480,
+      "alt": "CETA team presenting beside a Circular Innovation Council slide"
+    },
+    {
+      "src": "/static/images/photos/CETA/web/ceta-05-1280.webp",
+      "small": "/static/images/photos/CETA/web/ceta-05-640.webp",
+      "width": 1280,
+      "height": 720,
+      "smallWidth": 640,
+      "alt": "CETA participants seated in the lecture hall"
+    },
+    {
+      "src": "/static/images/photos/CETA/web/ceta-06-1280.webp",
+      "small": "/static/images/photos/CETA/web/ceta-06-640.webp",
+      "width": 1280,
+      "height": 853,
+      "smallWidth": 640,
+      "alt": "CETA participants gathering during the awards ceremony"
+    },
+    {
+      "src": "/static/images/photos/CETA/web/ceta-07-1280.webp",
+      "small": "/static/images/photos/CETA/web/ceta-07-640.webp",
+      "width": 1280,
+      "height": 853,
+      "smallWidth": 640,
+      "alt": "CETA team standing at the front of the lecture hall"
+    }
+  ]
 }

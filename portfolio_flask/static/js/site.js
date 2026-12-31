@@ -121,16 +121,18 @@ for(const [x,y,w,h,html,type,to] of B){
 const link=type.includes('nav')||type.includes('feat'),btn=type.includes('pick'),el=document.createElement(link?'a':btn?'button':'div');
 el.className=type;el.innerHTML=html;if(link){const ext=String(to).startsWith('http');el.href=ext?to:url(to);if(ext){el.target='_blank';el.rel='noopener'}}
 place(el,x,y,w,h);
-// A missing file must not turn into a broken-image box.
-el.querySelectorAll('img,video').forEach(asset=>asset.addEventListener('error',()=>{
-asset.remove();
-if(type==='f'&&!el.querySelector('img,video,a')){
-const story=el.querySelector('div>span+span');
-el.innerHTML=story.innerHTML;el.className='t';el.removeAttribute('tabindex');el.onclick=null;el.onkeydown=null;
-}else if(!el.textContent.trim()&&!el.querySelector('img,video'))el.remove();
-},{once:true}));
-if(type==='f'){el.tabIndex=0;el.onclick=e=>{if(!e.target.closest('a,video'))el.classList.toggle('on')};el.onkeydown=e=>{if(e.key==='Enter'&&e.target===el)el.classList.toggle('on')}}
-}}
+if(type==='f'){el.tabIndex=0;el.onclick=e=>{if(!e.target.closest('a'))el.classList.toggle('on')};el.onkeydown=e=>{if(e.key==='Enter'&&e.target===el)el.classList.toggle('on')}}
+}
+if(p==='gallery'&&DATA.cetaPhotos?.length){
+const gallery=document.createElement('section');
+gallery.className='t ceta-gallery';gallery.setAttribute('aria-labelledby','ceta-title');
+gallery.innerHTML=`<h2 id="ceta-title">CETA</h2><div class="ceta-photos">${DATA.cetaPhotos.map(photo=>`<img src="${photo.src}" srcset="${photo.small} ${photo.smallWidth}w, ${photo.src} ${photo.width}w" sizes="(min-width: 700px) 340px, calc(100vw - 70px)" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" loading="lazy" decoding="async">`).join('')}</div>`;
+const top=(y0+H)*u+24;
+gallery.style.cssText=`left:${(C-W)/2*u+3}px;top:${top}px;width:${W*u-6}px;height:auto`;
+gallery.dataset.d=1;wall.append(gallery);all.push(gallery);
+wall.style.height=`${top+gallery.offsetHeight+32}px`;
+}
+}
 const edge='perspective(600px) rotateY(90deg)';
 const flip=out=>all.map(el=>el.animate(out?[{transform:'none'},{transform:edge}]:[{transform:edge},{transform:'none'}],{duration:240,delay:el.dataset.d*350,fill:'both'}).finished);
 let run=0;
