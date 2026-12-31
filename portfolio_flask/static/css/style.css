@@ -49,7 +49,10 @@ ul{padding-left:20px}
 .f div>span+span{transform:rotateY(180deg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}body::before{animation:none}}
 .proj{display:flex;flex-direction:column;gap:6px}
-.proj .prev{flex:1;min-height:0;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed #b9aee0;border-radius:4px;background:#f1edfa;color:#6a5f92;font-size:.85em}
+.proj .prev{flex:1;min-height:0;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:4px;background:#f1edfa;color:#6a5f92;font-size:.85em}
 a.proj{transition:transform .25s}a.proj:hover{transform:translateY(-8px)}
 .foot{text-shadow:0 0 8px #fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
 .foot a{color:var(--ink);margin:0 6px}
+
+.proj:not(:has(.prev)){justify-content:center}
+.attachment{display:block;width:100%;height:auto;margin:8px 0;border-radius:4px}
