@@ -111,6 +111,7 @@ def test_published_files_exist_and_certificates_are_linked(page, live_server_url
     data = portfolio.load_content()
     files = [photo["src"] for album in data["albums"].values() for photo in album] + list(data["media"].values())
     assert len(files) == len(set(files))
+    assert len(data["albums"]["baking"]) == 2  # web copies replace the originals
     for src in files:
         assert (portfolio.CONTENT.parent / unquote(src).lstrip("/")).is_file(), src
     for path, label in [("ccna", "CCNA certificate"), ("cs50x", "CS50x certificate")]:

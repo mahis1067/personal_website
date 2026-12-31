@@ -37,7 +37,8 @@ def add_folder_photos(data):
         if key not in names or not folder.is_dir():
             continue
         album = data["albums"].setdefault(key, [])
-        listed = {photo["src"] for photo in album}
+        # "original" marks a full-size upload that a smaller web copy stands in for.
+        listed = {photo[field] for photo in album for field in ("src", "original") if field in photo}
         for file in sorted(folder.iterdir(), key=lambda f: f.name.lower()):
             src = f"/static/images/photos/{quote(folder.name)}/{quote(file.name)}"
             if file.suffix.lower() in PHOTO_TYPES and src not in listed:

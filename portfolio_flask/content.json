@@ -411,11 +411,19 @@
     ],
     "baking": [
       {
-        "src": "/static/images/photos/baking/RUID081ba4917603409d9c1962d710dfa2d1.jpg",
+        "src": "/static/images/photos/baking/web/baking-01-1280.webp",
+        "width": 1280,
+        "small": "/static/images/photos/baking/web/baking-01-640.webp",
+        "smallWidth": 640,
+        "original": "/static/images/photos/baking/RUID081ba4917603409d9c1962d710dfa2d1.jpg",
         "alt": "Pan of freshly baked cinnamon rolls"
       },
       {
-        "src": "/static/images/photos/baking/RUIDffe26c830f0846da9ffcd11503e8eb9c.jpg",
+        "src": "/static/images/photos/baking/web/baking-02-1280.webp",
+        "width": 720,
+        "small": "/static/images/photos/baking/web/baking-02-640.webp",
+        "smallWidth": 360,
+        "original": "/static/images/photos/baking/RUIDffe26c830f0846da9ffcd11503e8eb9c.jpg",
         "alt": "Pan of brownies topped with cookie dough and chocolate chips"
       }
     ],
