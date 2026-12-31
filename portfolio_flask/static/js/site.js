@@ -7,6 +7,8 @@ const previews=DATA.previews||{};
 // Keep document labels as a to-do list; publish them by adding a matching
 // entry to content.json's optional "media" map: {"Slideshow PDF": "/static/slides.pdf"}.
 const media=DATA.media||{};
+// "covers" gives a document a picture, shown above its button and linked to the same file.
+const covers=DATA.covers||{};
 const escapeAttr=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const image=(src,label,cls='prev')=>src?`<img class="${cls}" src="${escapeAttr(src)}" alt="${escapeAttr(label)}">`:'';
 const attachment=label=>{
@@ -15,7 +17,8 @@ if(typeof src!=='string'||!src.trim())return '';
 const href=escapeAttr(src),name=escapeAttr(label);
 if(/\.(png|jpe?g|gif|webp|avif|svg)(?:[?#]|$)/i.test(src))return image(src,label,'attachment');
 if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(src))return `<video class="attachment" src="${href}" controls preload="metadata" aria-label="${name}"></video>`;
-return `<p class="btns"><a href="${href}" target="_blank" rel="noopener">${name} ↗</a></p>`;
+const cover=covers[label]?`<a class="cover" href="${href}" target="_blank" rel="noopener" aria-label="Open the full ${name}">${image(covers[label],label,'attachment')}</a>`:'';
+return `${cover}<p class="btns"><a href="${href}" target="_blank" rel="noopener">${name} ↗</a></p>`;
 };
 // One video card per page or gallery item, set in content.json's "videos".
 const video=key=>{
@@ -124,14 +127,17 @@ return B}
 slugs.forEach((k,i)=>{names[k]=short(projects[i]);slogans[k]=projects[i][1]});
 eslugs.forEach((k,i)=>{names[k]=eshort[i];slogans[k]=experience[i][1]});
 const wall=document.getElementById('wall'),page=()=>names[location.pathname.slice(1)]?location.pathname.slice(1):'home';
+// Beyond code scrolls, so it takes its scale and heading position from Home's height.
+const HOME_ROWS=16.4;
 let u,all=[],cyc;
 function render(){
 window.closeYouTubePreview?.(false);
 const p=page(),wide=innerWidth>=700,B=blocks(p,wide);
 const lo=k=>Math.min(...B.map(b=>b[k])),hi=(k,d)=>Math.max(...B.map(b=>b[k]+b[d]));
 const W=hi(0,2)-lo(0),H=hi(1,3)-lo(1)+3.4,m=wide?96:20;
-u=Math.max(24,wide?Math.min(72,(innerWidth-2*m)/W,p==='gallery'?72:(innerHeight-2*m)/H):(innerWidth-2*m)/W);
-const C=innerWidth/u,y0=wide&&p!=='gallery'?Math.max(.2,(innerHeight/u-H)/2):.4,dx=(C-W)/2-lo(0),dy=y0+3.4-lo(1);
+const rows=p==='gallery'?HOME_ROWS:H;
+u=Math.max(p==='gallery'?30:24,wide?Math.min(72,(innerWidth-2*m)/W,(innerHeight-2*m)/rows):(innerWidth-2*m)/W);
+const C=innerWidth/u,y0=wide?Math.max(.2,(innerHeight/u-rows)/2):.4,dx=(C-W)/2-lo(0),dy=y0+3.4-lo(1);
 B.forEach(b=>{b[0]+=dx;b[1]+=dy});
 B.push([(C-W)/2,y0,W,3,`<h1>${p==='home'?'Mahi':names[p]}</h1><p>${slogans[p]}</p>`,'head']);
 const R=Math.max(innerHeight/u,y0+H+(wide?0:1));
@@ -151,6 +157,7 @@ if(!el.textContent.trim()&&!el.querySelector('img,video'))el.remove();
 }
 all.forEach(el=>el.box=[el.offsetTop,el.offsetHeight]);
 wall.querySelectorAll('.carousel').forEach(startCarousel);
+wall.querySelectorAll('.attachment').forEach(asset=>asset.addEventListener('load',()=>fit(),{once:true}));
 fit();
 }
 // Story and detail boxes grow to show everything in them; whatever sits below moves down.
