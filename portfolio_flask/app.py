@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, unquote_to_bytes, urljoin
 
 from flask import Flask, abort, render_template, url_for
 
@@ -8,6 +8,22 @@ from youtube_preview import youtube
 
 app = Flask(__name__)
 app.register_blueprint(youtube)
+
+
+class DecodePath:
+    """Vercel passes paths still percent-encoded, so files with spaces were not found."""
+
+    def __init__(self, wsgi_app):
+        self.wsgi_app = wsgi_app
+
+    def __call__(self, environ, start_response):
+        path = environ.get("PATH_INFO", "")
+        if "%" in path:
+            environ["PATH_INFO"] = unquote_to_bytes(path.encode("latin-1")).decode("latin-1")
+        return self.wsgi_app(environ, start_response)
+
+
+app.wsgi_app = DecodePath(app.wsgi_app)
 CONTENT = Path(__file__).parent / "content.json"
 PHOTOS = Path(__file__).parent / "static/images/photos"
 PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
