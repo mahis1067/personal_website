@@ -70,14 +70,8 @@ with sync_playwright() as pw:
         expect(dialog).not_to_be_visible()
         expect(dialog.locator("iframe")).to_have_count(0)
         expect(demo).to_be_focused()
-        # Beyond-code card: tap or focus the front first, then reach the real link.
+        # Without card photos, the story and its link show without a flip.
         page.goto(base + "/gallery")
-        card = page.locator(".f").nth(2)
-        if width == 390:
-            card.tap()
-        else:
-            card.focus()
-            page.keyboard.press("Enter")
         channel = page.get_by_role("link", name="My channel")
         channel.focus()
         page.keyboard.press("Enter")
