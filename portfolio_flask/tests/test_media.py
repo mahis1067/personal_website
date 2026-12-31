@@ -118,3 +118,17 @@ def test_published_files_exist_and_certificates_are_linked(page, live_server_url
         page.goto(f"{live_server_url}/{path}")
         link = page.get_by_role("link", name=label)
         assert page.request.get(live_server_url + link.get_attribute("href")).ok
+
+
+def test_every_published_file_opens_when_the_host_leaves_paths_encoded(client):
+    """Vercel does not decode PATH_INFO; the local server does, which hid this."""
+    data = portfolio.load_content()
+    files = [photo["src"] for album in data["albums"].values() for photo in album] + list(data["media"].values())
+    assert any("%20" in src for src in files)
+    for src in files:
+        assert client.get("/", environ_overrides={"PATH_INFO": src}).status_code == 200, src
+
+
+@pytest.mark.parametrize("path", ["/static/%2e%2e/app.py", "/static/..%2fapp.py", "/static/%2e%2e%2fcontent.json"])
+def test_encoded_paths_cannot_leave_the_static_folder(client, path):
+    assert client.get("/", environ_overrides={"PATH_INFO": path}).status_code == 404
