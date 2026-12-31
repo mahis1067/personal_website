@@ -3,7 +3,10 @@ from pathlib import Path
 
 from flask import Flask, abort, render_template
 
+from youtube_preview import youtube
+
 app = Flask(__name__)
+app.register_blueprint(youtube)
 CONTENT = Path(__file__).parent / "content.json"
 SECTIONS = {
     "about": "About me",

@@ -78,6 +78,7 @@ eslugs.forEach((k,i)=>{names[k]=eshort[i];slogans[k]=experience[i][1]});
 const wall=document.getElementById('wall'),page=()=>names[location.pathname.slice(1)]?location.pathname.slice(1):'home';
 let u,all=[],cyc;
 function render(){
+window.closeYouTubePreview?.(false);
 const p=page(),wide=innerWidth>=700,B=blocks(p,wide);
 const lo=k=>Math.min(...B.map(b=>b[k])),hi=(k,d)=>Math.max(...B.map(b=>b[k]+b[d]));
 const W=hi(0,2)-lo(0),H=hi(1,3)-lo(1)+3.4,m=wide?96:20;
@@ -110,3 +111,167 @@ const u=new URL(a.href);if(u.origin!==location.origin)return;
 e.preventDefault();if(u.pathname!==location.pathname){history.pushState(null,'',u.pathname);go()}});
 let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;render()}});
 render();
+
+
+
+
+// Delegated so links rendered from content.json (including future entries) work too.
+(() => {
+  const hosts = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com',
+    'music.youtube.com', 'youtu.be', 'www.youtu.be', 'youtube-nocookie.com',
+    'www.youtube-nocookie.com']);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'yt-preview';
+  dialog.setAttribute('aria-labelledby', 'yt-heading');
+  dialog.innerHTML = `<header><h2 id="yt-heading">YouTube preview</h2>
+    <button type="button" class="yt-close" aria-label="Close video preview">×</button></header>
+    <div class="yt-content" aria-live="polite"></div>
+    <footer><a class="yt-original" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></footer>`;
+  document.body.append(dialog);
+  const content = dialog.querySelector('.yt-content');
+  const heading = dialog.querySelector('h2');
+  const cache = new Map();
+  let anchor = null, pinned = false, timer, controller, hoverSuppressedUntil = 0;
+  function youtubeLink(target) {
+    const a = target.closest?.('a[href]');
+    if (!a || dialog.contains(a)) return null;
+    try {
+      const u = new URL(a.href);
+      return /^https?:$/.test(u.protocol) && hosts.has(u.host.toLowerCase()) ? a : null;
+    } catch { return null; }
+  }
+  function close(restore = true) {
+    clearTimeout(timer);
+    if (restore) hoverSuppressedUntil = performance.now() + 500;
+    controller?.abort();
+    const previous = anchor, wasPinned = pinned;
+    anchor = null; pinned = false;
+    dialog.close();
+    content.replaceChildren(); // Removing the iframe stops playback.
+    previous?.setAttribute('aria-expanded', 'false');
+    if (restore && wasPinned && previous?.isConnected) previous.focus({preventScroll: true});
+  }
+  window.closeYouTubePreview = close;
+  function pin() {
+    clearTimeout(timer);
+    if (pinned) return;
+    dialog.close();
+    pinned = true;
+    dialog.showModal();
+    dialog.querySelector('.yt-play, .yt-close').focus();
+  }
+  function play(video, button) {
+    pin();
+    const frame = document.createElement('iframe');
+    frame.title = video.title;
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    button.replaceWith(frame);
+    // Keep Escape/close reachable in our document; Tab can enter YouTube's controls.
+    dialog.querySelector('.yt-close').focus();
+  }
+  function showData(data) {
+    heading.textContent = data.kind === 'channel' ? `${data.title} · Latest uploads` : 'YouTube preview';
+    content.replaceChildren();
+    if (!data.videos.length) {
+      content.textContent = 'No public uploads found. Visit the channel on YouTube.';
+      return;
+    }
+    for (const video of data.videos) {
+      const article = document.createElement('article');
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'yt-play';
+      button.setAttribute('aria-label', `Play ${video.title}`);
+      const image = document.createElement('img');
+      image.src = video.thumbnail; image.alt = '';
+      const label = document.createElement('span');
+      label.textContent = '▶ Play video';
+      button.append(image, label);
+      button.addEventListener('click', () => play(video, button));
+      const title = document.createElement('h3');
+      title.textContent = video.title;
+      article.append(button, title); content.append(article);
+    }
+  }
+  async function open(a, modal = false) {
+    clearTimeout(timer);
+    if (anchor === a && dialog.open) { if (modal) pin(); return; }
+    close(false);
+    anchor = a;
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-expanded', 'true');
+    dialog.querySelector('.yt-original').href = a.href;
+    heading.textContent = 'YouTube preview';
+    content.textContent = 'Loading video preview…';
+    // show() is non-modal: hovering never steals keyboard focus.
+    const focused = document.activeElement;
+    dialog.show();
+    if (!modal && focused instanceof HTMLElement) {
+      const bodyFocus = focused === document.body && !focused.hasAttribute('tabindex');
+      if (bodyFocus) focused.setAttribute('tabindex', '-1');
+      focused.focus({preventScroll: true});
+      if (bodyFocus) focused.removeAttribute('tabindex');
+    }
+    if (modal) pin();
+    controller = new AbortController();
+    const signal = controller.signal;
+    try {
+      let data = cache.get(a.href);
+      if (!data) {
+        const response = await fetch('/api/youtube-preview?url=' + encodeURIComponent(a.href), {signal});
+        if (!response.ok) throw new Error('Metadata unavailable');
+        data = await response.json();
+        if (cache.size >= 30) cache.delete(cache.keys().next().value);
+        cache.set(a.href, data);
+      }
+      if (anchor === a && !signal.aborted) showData(data);
+    } catch (error) {
+      if (anchor === a && !signal.aborted) {
+        content.textContent = 'Preview unavailable right now. Open this link on YouTube instead.';
+      }
+    }
+  }
+  const scheduleClose = () => {
+    if (!pinned) { clearTimeout(timer); timer = setTimeout(() => close(false), 450); }
+  };
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType === 'touch' || pinned || performance.now() < hoverSuppressedUntil) return;
+    const a = youtubeLink(event.target);
+    if (a) open(a);
+  });
+  document.addEventListener('pointerout', event => {
+    const a = youtubeLink(event.target);
+    if (a && !a.contains(event.relatedTarget) && !dialog.contains(event.relatedTarget)) scheduleClose();
+  });
+  dialog.addEventListener('pointerenter', () => clearTimeout(timer));
+  dialog.addEventListener('pointerleave', scheduleClose);
+  document.addEventListener('click', event => {
+    const a = youtubeLink(event.target);
+    if (!a || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); open(a, true);
+  }, true);
+  dialog.querySelector('.yt-close').addEventListener('click', () => close());
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right ||
+          event.clientY < r.top || event.clientY > r.bottom) close();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && dialog.open) { event.preventDefault(); close(); }
+    if (event.key === 'Tab' && pinned) {
+      const items = [...dialog.querySelectorAll('button, a[href], iframe')]
+        .filter(el => el.getClientRects().length);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+})();
