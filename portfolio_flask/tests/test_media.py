@@ -132,3 +132,10 @@ def test_every_published_file_opens_when_the_host_leaves_paths_encoded(client):
 @pytest.mark.parametrize("path", ["/static/%2e%2e/app.py", "/static/..%2fapp.py", "/static/%2e%2e%2fcontent.json"])
 def test_encoded_paths_cannot_leave_the_static_folder(client, path):
     assert client.get("/", environ_overrides={"PATH_INFO": path}).status_code == 404
+
+
+def test_currensee_is_spelled_the_same_everywhere(page, live_server_url):
+    for path in ("projects", "curensee", "resume"):
+        page.goto(f"{live_server_url}/{path}")
+        expect(page.locator("#wall")).to_contain_text("CurrenSee")
+        expect(page.locator("#wall")).not_to_contain_text("CurenSee")
