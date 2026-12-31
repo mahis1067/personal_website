@@ -1,0 +1,286 @@
+{
+  "experience": [
+    [
+      "Developer, Computer Science Student Union",
+      "July to December 2026",
+      [],
+      null,
+      "Built core Git fundamentals in Mini-git with Python, Shell and SSH/TCP, managed 10+ tickets, took part in peer reviews and helped keep code style and documentation consistent.",
+      [
+        "Repository preview"
+      ],
+      [
+        [
+          "View code",
+          "https://github.com/cssu/mini-git"
+        ]
+      ]
+    ],
+    [
+      "Director of External Events, Cybersecurity Student Association",
+      "August 2026 to present; Tech Associate from September 2025",
+      [],
+      null,
+      "I recruit industry speakers, including from TD Bank, and organize networking events, competitions and office tours. I co-facilitated Digital Forensics and Threat Hunting workshops for 60+ CS students, and led weekly syncs to keep a team of 20 aligned.",
+      [
+        "CSSA logo",
+        "Club contact and Instagram",
+        "Event photo"
+      ],
+      []
+    ],
+    [
+      "CSSU first-year orientation",
+      "Volunteer",
+      [],
+      null,
+      "I volunteer for the Computer Science Student Union’s first-year orientation, helping new students settle into the community.",
+      [
+        "Orientation photo"
+      ],
+      []
+    ],
+    [
+      "CCNA and networking",
+      "CCNA earned July 2026",
+      [
+        "Wireshark",
+        "GNS3",
+        "Packet Tracer"
+      ],
+      null,
+      "I studied through videos, flashcards, labs and practice questions. To retain it, I used a three-page method: write down everything I remember, check what I missed, and repeat. It is my best example of learning how to learn.",
+      [
+        "CCNA certificate"
+      ],
+      []
+    ]
+  ],
+  "projects": [
+    [
+      "CurenSee, Finances between Friends",
+      "December 2026, CSC207 final project",
+      [
+        "Java",
+        "Clean Architecture",
+        "Supabase",
+        "JUnit"
+      ],
+      [
+        "4 user stories",
+        "built by a team of 4"
+      ],
+      "A Java budgeting and e-transfer app for managing money between friends, with sign-up and login, friend requests, expense splitting with confirm or deny, and paid or unpaid tracking. We used UML to plan a Clean Architecture design so four of us could build in parallel. I integrated Supabase (PostgreSQL) for storage and ExchangeRate-API for multiple currencies.",
+      [
+        "Slideshow PDF",
+        "Program screenshots",
+        "UML diagrams",
+        "Demo video (looping)"
+      ],
+      [
+        [
+          "View code",
+          "https://github.com/mahis1067/team-project-207"
+        ]
+      ]
+    ],
+    [
+      "Dining Hall Intelligence",
+      "November 2026, HELIX Case Competition",
+      [
+        "Python",
+        "Flask",
+        "R",
+        "HTML/CSS"
+      ],
+      [
+        "27–44%",
+        "projected cut in food waste"
+      ],
+      "A Flask app that predicts student turnout and recommends what to cook, using turnout, portions, date, time, ingredients and per-ingredient emissions. I ran regression and feature-importance analysis in R on 500 rows of mock data. It is designed to scale across U of T’s 10 dining halls and cafés, with a projected 27–44% cut in food waste, over 50% lower GHG emissions by 2027 and $76K–150K in annual savings. It earned recognition for creative design and sustainable tech.",
+      [
+        "Slideshow PDF",
+        "Program screenshots",
+        "R regression screenshots",
+        "Demo video (looping)"
+      ],
+      [
+        [
+          "Live app",
+          "https://helix-project-hazel.vercel.app/"
+        ]
+      ]
+    ],
+    [
+      "TTCGraph",
+      "March 2026, CSC111 final project",
+      [
+        "Python",
+        "Plotly",
+        "Dash"
+      ],
+      [
+        "91%",
+        "final project grade"
+      ],
+      "Routes commuters around TTC delays by applying Dijkstra’s algorithm to real network data across 5 subway lines, 11 streetcar lines and 100+ stations. We trained decision tree models on historical delays using weather, time, station and delay type. I taught myself the algorithm and both visualization libraries, and learned to handle last-minute merge conflicts.",
+      [
+        "Project PDF",
+        "Project report",
+        "Program screenshots"
+      ],
+      [
+        [
+          "Live app",
+          "https://csc111ttc.vercel.app/"
+        ]
+      ]
+    ],
+    [
+      "Mini-git",
+      "July to December 2026, Computer Science Student Union",
+      [
+        "Python",
+        "Shell",
+        "SSH/TCP",
+        "git"
+      ],
+      [
+        "10+",
+        "tickets managed"
+      ],
+      "A simplified version control system built from the ground up. I helped build DAG-based commit trees, branching and 3-way conflict resolution, and troubleshot the content-addressable object store that uses SHA-1 hashing and zlib compression.",
+      [
+        "Repository preview"
+      ],
+      [
+        [
+          "View code",
+          "https://github.com/cssu/mini-git"
+        ]
+      ]
+    ],
+    [
+      "Growth Tree",
+      "U of T 180 Degrees Consulting case competition",
+      [
+        "Consulting",
+        "Strategy"
+      ],
+      [
+        "2nd",
+        "place"
+      ],
+      "My first case competition, with a team I had just met. As the only technical member, I turned coding concepts into business strategy during a week of late nights. Our anti-AI stance sparked a heated debate with the judges. We approached them afterwards to listen, and they told us they appreciated our conviction.",
+      [
+        "Competition photo 1",
+        "Competition photo 2",
+        "Project screenshot",
+        "Slideshow PDF",
+        "LinkedIn posts (3, fading)",
+        "Demo video (looping)",
+        "GitHub repo"
+      ],
+      []
+    ],
+    [
+      "Serenity, AI medical chatbot",
+      "July 2024, Starter Hacks (Waterloo)",
+      [
+        "Python",
+        "Flask",
+        "Web Speech API",
+        "HTML/CSS"
+      ],
+      null,
+      "I led a team of four to build an AI web app offering accessible medical advice to older adults. I created voice-to-text and text-to-speech features for seniors with limited digital literacy, and built the Flask backend with a responsive frontend.",
+      [
+        "Slideshow",
+        "LinkedIn post",
+        "Demo video (looping)"
+      ],
+      [
+        [
+          "Devpost",
+          "https://devpost.com/software/serenity-8vcwnu"
+        ]
+      ]
+    ],
+    [
+      "Traffix",
+      "Hack the North",
+      [],
+      null,
+      "After a weekend of building, we nearly missed our presentation slot. I knew the project inside out, but I stuttered and struggled through my part. It taught me that ideas are only as strong as the way you share them, so I started a YouTube channel to practise speaking on camera.",
+      [
+        "Slideshow PDF",
+        "Program screenshots",
+        "Video",
+        "Devpost page"
+      ],
+      []
+    ],
+    [
+      "Pick It Up",
+      "Non-profit website, municipal election",
+      [
+        "Python",
+        "Flask"
+      ],
+      null,
+      "A Flask website for the Pick It Up non-profit around the municipal election, giving the organization a home where visitors can find it online.",
+      [
+        "Program screenshots",
+        "GitHub repo"
+      ],
+      [
+        [
+          "Visit site",
+          "https://www.pickitup.social/"
+        ]
+      ]
+    ],
+    [
+      "CS50x final project",
+      "CS50x, completed September 2024",
+      [
+        "OpenCV"
+      ],
+      null,
+      "A game hack that uses OpenCV image recognition to read what is on screen.",
+      [
+        "CS50x certificate"
+      ],
+      [
+        [
+          "Watch demo",
+          "https://www.youtube.com/watch?v=ya8pCMXY52s"
+        ]
+      ]
+    ]
+  ],
+  "slugs": [
+    "curensee",
+    "dining-hall",
+    "ttcgraph",
+    "mini-git",
+    "growth-tree",
+    "serenity",
+    "traffix",
+    "pick-it-up",
+    "cs50x"
+  ],
+  "eslugs": [
+    "cssu-developer",
+    "cssa",
+    "orientation",
+    "ccna"
+  ],
+  "eshort": [
+    "CSSU Developer",
+    "CSSA",
+    "CSSU Orientation",
+    "CCNA"
+  ],
+  "previews": {}
+}

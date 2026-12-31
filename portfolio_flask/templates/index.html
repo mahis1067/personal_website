@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }} | Mahi Shah</title>
+<meta name="claude:search" content="A software developer portfolio prototype for Mahi: square tiles hung in a loose cluster, like paintings on a gallery wall, over a pastel purple gradient. They lead to projects, experience, resume, about and gallery pages, and the tiles flip between pages.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body>
+<main id="wall"></main>
+<script>const DATA = {{ data|tojson }};</script>
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body></html>
