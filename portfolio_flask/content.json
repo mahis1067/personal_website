@@ -27,7 +27,12 @@
         "Club contact and Instagram",
         "Event photo"
       ],
-      []
+      [
+        [
+          "Instagram",
+          "https://www.instagram.com/uoftcssa/"
+        ]
+      ]
     ],
     [
       "CSSU first-year orientation",
@@ -283,62 +288,146 @@
     "CCNA"
   ],
   "previews": {},
-  "cetaPhotos": [
+  "gallery": [
     {
-      "src": "/static/images/photos/CETA/web/ceta-01-1280.webp",
-      "small": "/static/images/photos/CETA/web/ceta-01-640.webp",
-      "width": 960,
-      "height": 1280,
-      "smallWidth": 480,
-      "alt": "CETA team of four presenting recommendations in a lecture hall"
+      "id": "badminton",
+      "title": "Badminton",
+      "text": "I don’t have powerful smashes or great height, so I read the game. In a grade 11 ROPSSAA qualifier, we moved back for deep serves, targeted a weak backhand and used cross-net shots. I reached the quarter-finals in junior girls’ doubles and the finals in senior mixed doubles, then coached a junior team of 30+. I still play with friends for fun.",
+      "links": []
     },
     {
-      "src": "/static/images/photos/CETA/web/ceta-02-1280.webp",
-      "small": "/static/images/photos/CETA/web/ceta-02-640.webp",
-      "width": 1280,
-      "height": 960,
-      "smallWidth": 640,
-      "alt": "CETA team presenting to the audience in a lecture hall"
+      "id": "painting-nails",
+      "title": "Painting and Nails",
+      "text": "I like working with colour and detail. I have painted with acrylics, including a Saraswati paint-by-number, and I enjoy nail art as another small canvas.",
+      "links": [
+        [
+          "Art page",
+          "https://www.instagram.com/abi_artszz/"
+        ]
+      ]
     },
     {
-      "src": "/static/images/photos/CETA/web/ceta-03-1280.webp",
-      "small": "/static/images/photos/CETA/web/ceta-03-640.webp",
-      "width": 1280,
-      "height": 853,
-      "smallWidth": 640,
-      "alt": "CETA team of four seated together at a table"
-    },
-    {
-      "src": "/static/images/photos/CETA/web/ceta-04-1280.webp",
-      "small": "/static/images/photos/CETA/web/ceta-04-640.webp",
-      "width": 960,
-      "height": 1280,
-      "smallWidth": 480,
-      "alt": "CETA team presenting beside a Circular Innovation Council slide"
-    },
-    {
-      "src": "/static/images/photos/CETA/web/ceta-05-1280.webp",
-      "small": "/static/images/photos/CETA/web/ceta-05-640.webp",
-      "width": 1280,
-      "height": 720,
-      "smallWidth": 640,
-      "alt": "CETA participants seated in the lecture hall"
-    },
-    {
-      "src": "/static/images/photos/CETA/web/ceta-06-1280.webp",
-      "small": "/static/images/photos/CETA/web/ceta-06-640.webp",
-      "width": 1280,
-      "height": 853,
-      "smallWidth": 640,
-      "alt": "CETA participants gathering during the awards ceremony"
-    },
-    {
-      "src": "/static/images/photos/CETA/web/ceta-07-1280.webp",
-      "small": "/static/images/photos/CETA/web/ceta-07-640.webp",
-      "width": 1280,
-      "height": 853,
-      "smallWidth": 640,
-      "alt": "CETA team standing at the front of the lecture hall"
+      "id": "baking",
+      "title": "Baking and YouTube",
+      "text": "My channel mixes baking, painting and vlogs. It is a creative space, and a way to practise shaping my thoughts in front of a camera.",
+      "links": [
+        [
+          "My channel",
+          "https://www.youtube.com/@mahi.s1067"
+        ]
+      ]
     }
-  ]
+  ],
+  "videos": {
+    "curensee": {
+      "id": "9JHAhjnHRhY",
+      "title": "CurrenSee"
+    },
+    "dining-hall": {
+      "id": "iNgcA1bl2Rs",
+      "title": "Dining Hall Intelligence"
+    },
+    "growth-tree": {
+      "id": "VlsnrLn-KHg",
+      "title": "The Growth Tree - ConsulTech 2026 Team 10"
+    },
+    "cs50x": {
+      "id": "ya8pCMXY52s",
+      "title": "osu-mania Game Cheat - CS50x final project"
+    },
+    "badminton": {
+      "id": "VSFYUprAOk0",
+      "title": "badminton shinanagins ft. my friend Aanya :D"
+    },
+    "baking": {
+      "id": "nvblWqMUhFg",
+      "title": "Computer science student makes cinnamon rolls for the first time"
+    }
+  },
+  "albums": {
+    "growth-tree": [
+      {
+        "src": "/static/images/photos/CETA/web/ceta-01-1280.webp",
+        "small": "/static/images/photos/CETA/web/ceta-01-640.webp",
+        "width": 960,
+        "height": 1280,
+        "smallWidth": 480,
+        "alt": "Growth Tree team of four presenting recommendations in a lecture hall"
+      },
+      {
+        "src": "/static/images/photos/CETA/web/ceta-02-1280.webp",
+        "small": "/static/images/photos/CETA/web/ceta-02-640.webp",
+        "width": 1280,
+        "height": 960,
+        "smallWidth": 640,
+        "alt": "Growth Tree team presenting to the audience in a lecture hall"
+      },
+      {
+        "src": "/static/images/photos/CETA/web/ceta-03-1280.webp",
+        "small": "/static/images/photos/CETA/web/ceta-03-640.webp",
+        "width": 1280,
+        "height": 853,
+        "smallWidth": 640,
+        "alt": "Growth Tree team of four seated together at a table"
+      },
+      {
+        "src": "/static/images/photos/CETA/web/ceta-04-1280.webp",
+        "small": "/static/images/photos/CETA/web/ceta-04-640.webp",
+        "width": 960,
+        "height": 1280,
+        "smallWidth": 480,
+        "alt": "Growth Tree team presenting beside a Circular Innovation Council slide"
+      },
+      {
+        "src": "/static/images/photos/CETA/web/ceta-05-1280.webp",
+        "small": "/static/images/photos/CETA/web/ceta-05-640.webp",
+        "width": 1280,
+        "height": 720,
+        "smallWidth": 640,
+        "alt": "Growth Tree competition: participants seated in the lecture hall"
+      },
+      {
+        "src": "/static/images/photos/CETA/web/ceta-06-1280.webp",
+        "small": "/static/images/photos/CETA/web/ceta-06-640.webp",
+        "width": 1280,
+        "height": 853,
+        "smallWidth": 640,
+        "alt": "Growth Tree competition: participants gathering during the awards ceremony"
+      },
+      {
+        "src": "/static/images/photos/CETA/web/ceta-07-1280.webp",
+        "small": "/static/images/photos/CETA/web/ceta-07-640.webp",
+        "width": 1280,
+        "height": 853,
+        "smallWidth": 640,
+        "alt": "Growth Tree team standing at the front of the lecture hall"
+      }
+    ],
+    "painting-nails": [
+      {
+        "src": "/static/images/photos/painting_nails/Screenshot%202026-12-31%20123732.png",
+        "alt": "Hand-painted holiday nails with a bow, a Christmas tree, a snowflake and red, green and white stripes"
+      }
+    ],
+    "baking": [
+      {
+        "src": "/static/images/photos/baking/RUID081ba4917603409d9c1962d710dfa2d1.jpg",
+        "alt": "Pan of freshly baked cinnamon rolls"
+      },
+      {
+        "src": "/static/images/photos/baking/RUIDffe26c830f0846da9ffcd11503e8eb9c.jpg",
+        "alt": "Pan of brownies topped with cookie dough and chocolate chips"
+      }
+    ],
+    "cssa": [
+      {
+        "src": "/static/images/photos/CSSA/Screenshot%202026-12-31%20124534.png",
+        "alt": "Poster for the Cybersecurity Student Association welcome event at the University of Toronto, September 25"
+      }
+    ]
+  },
+  "media": {
+    "CCNA certificate": "/static/images/photos/CCNA/Cisco%20Certified%20Network%20Associate%20certificate%20%281%29%20%283%29.pdf",
+    "CS50x certificate": "/static/images/photos/CS50/CS50x%20%282%29.pdf"
+  }
 }

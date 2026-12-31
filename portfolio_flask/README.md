@@ -62,7 +62,12 @@ missing URLs, the Vercel preset and debug defaults. They do not deploy to Vercel
 
 ## Edit
 - `content.json`: project and experience text. Each entry is [title, date, tags, metric, description, document placeholders, links].
-- `static/js/site.js`: layout, Home, About, Beyond code and Resume text.
+- `content.json` also holds the Beyond code cards (`gallery`), the video on each page (`videos`) and captioned photos (`albums`).
+- Carousel photos: put JPG, PNG or WebP files in `static/images/photos/<name>/`. They appear in file-name order.
+  `<name>` is `painting-nails`, `badminton`, `baking`, or any page address such as `growth-tree` or `cssa`
+  (capitals and underscores are fine). To describe a photo, add it to `albums`.
+  iPhone HEIC files do not show in browsers, so convert them first. Shrink large photos and remove their location data.
+- `static/js/site.js`: layout, Home, About and Resume text.
 - `static/css/style.css`: styling.
 - Preview images: put files in `static/images/`, then set in `content.json`, e.g. `"previews": {"curensee": "/static/images/curensee.png"}`.
 
