@@ -53,3 +53,7 @@ ul{padding-left:20px}
 a.proj{transition:transform .25s}a.proj:hover{transform:translateY(-8px)}
 .foot{text-shadow:0 0 8px #fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
 .foot a{color:var(--ink);margin:0 6px}
+.ceta-gallery h2{font:700 1.1em/1.25 Manrope,system-ui,sans-serif;margin-bottom:12px}
+.ceta-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ceta-photos img{display:block;width:100%;height:auto;border-radius:4px}
+@media(max-width:699px){.ceta-photos{grid-template-columns:1fr}}
