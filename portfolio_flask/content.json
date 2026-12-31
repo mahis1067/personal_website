@@ -287,7 +287,10 @@
     "CSSU Orientation",
     "CCNA"
   ],
-  "previews": {},
+  "previews": {
+    "home": "/static/images/mahi-shah.jpg",
+    "about": "/static/images/mahi-shah.jpg"
+  },
   "gallery": [
     {
       "id": "badminton",

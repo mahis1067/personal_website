@@ -85,3 +85,5 @@ a.proj{transition:transform .25s}a.proj:hover{transform:translateY(-8px)}
 .controls button{width:44px;height:44px;border:2px solid #3d2d7c;border-radius:5px;background:#fff;color:#3d2d7c;font-size:22px;line-height:1}
 .controls button:disabled{opacity:.35;cursor:default}
 .count{min-width:4em;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+/* Keep the face in frame when a box is wider than the portrait. */
+.photo.proj .prev{object-position:50% 18%}
