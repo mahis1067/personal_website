@@ -1,5 +1,4 @@
 const url=p=>p==='home'?'/':'/'+p;
-const photos=['Badminton','Painting','CSSA events','Brampton','Campus','Workshops','Side quests','Friends'];
 const experience=DATA.experience;
 const projects=DATA.projects;
 const slugs=DATA.slugs;
@@ -18,9 +17,36 @@ if(/\.(png|jpe?g|gif|webp|avif|svg)(?:[?#]|$)/i.test(src))return image(src,label
 if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(src))return `<video class="attachment" src="${href}" controls preload="metadata" aria-label="${name}"></video>`;
 return `<p class="btns"><a href="${href}" target="_blank" rel="noopener">${name} ↗</a></p>`;
 };
+// One video card per page or gallery item, set in content.json's "videos".
+const video=key=>{
+const v=DATA.videos?.[key];if(!v)return '';
+const title=escapeAttr(v.title);
+return `<a class="video-card" href="https://youtu.be/${escapeAttr(v.id)}" data-video="${escapeAttr(v.id)}" data-title="${title}" aria-label="Play video: ${title}" target="_blank" rel="noopener"><span class="video-thumb"><img src="https://i.ytimg.com/vi/${escapeAttr(v.id)}/hqdefault.jpg" alt=""><span class="video-play" aria-hidden="true">▶</span></span><span class="video-title">${title}</span></a>`;
+};
+// Photos come from content.json's "albums" plus any files in static/images/photos/<key>/.
+const carousel=(key,name)=>{
+const photos=DATA.albums?.[key]||[];if(!photos.length)return '';
+return `<section class="carousel" aria-label="${escapeAttr(name)} photos"><div class="track" tabindex="0">${photos.map(photo=>`<img src="${escapeAttr(photo.src)}"${photo.small?` srcset="${escapeAttr(photo.small)} ${photo.smallWidth}w, ${escapeAttr(photo.src)} ${photo.width}w" sizes="(min-width: 700px) 560px, calc(100vw - 70px)"`:''} alt="${escapeAttr(photo.alt)}" loading="lazy" decoding="async">`).join('')}</div><div class="controls"><button type="button" data-step="-1" aria-label="Previous photo">‹</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next photo">›</button></div></section>`;
+};
+function startCarousel(el){
+const track=el.querySelector('.track'),count=el.querySelector('.count'),[prev,next]=el.querySelectorAll('button');
+let at=0;
+const update=()=>{
+const total=track.children.length;if(!total){el.remove();fit();return}
+at=Math.max(0,Math.min(total-1,Math.round(track.scrollLeft/(track.clientWidth||1))));
+count.textContent=`${at+1} / ${total}`;prev.disabled=at===0;next.disabled=at===total-1;
+el.querySelector('.controls').hidden=total<2;
+};
+const step=by=>track.scrollTo({left:(at+by)*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+el.querySelectorAll('button').forEach(button=>button.onclick=()=>step(+button.dataset.step));
+track.onkeydown=e=>{const by={ArrowLeft:-1,ArrowRight:1}[e.key];if(by){e.preventDefault();step(by)}};
+track.addEventListener('scroll',update,{passive:true});
+track.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.remove();update()},{once:true}));
+update();
+}
 const short=x=>x[0].split(',')[0];
 const shot=i=>image(previews[slugs[i]],`${short(projects[i])} preview`);
-const info=([t,meta,tags,m,text,docs,links])=>`<b>${t}</b><p class="meta">${meta}</p><p class="tags">${tags.map(v=>`<span>${v}</span>`).join('')}</p>${m?`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`:''}<p>${text}</p>${docs.map(attachment).join('')}<div class="btns">${links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>`;
+const info=([t,meta,tags,m,text,docs,links],key)=>`<b>${t}</b><p class="meta">${meta}</p><p class="tags">${tags.map(v=>`<span>${v}</span>`).join('')}</p>${m?`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`:''}<p>${text}</p>${docs.map(attachment).join('')}<div class="btns">${links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>${video(key)}${carousel(key,t)}`;
 const eslugs=DATA.eslugs;
 const eshort=DATA.eshort;
 const eshot=i=>image(previews[eslugs[i]],`${eshort[i]} preview`);
@@ -61,15 +87,10 @@ if(wide){B[0][0]=5;B[1][0]=11.3;B[2][0]=5;B[3][0]=10.3;B[4][0]=8;B[4][1]=11.3;}
 else B.forEach(b=>b[1]-=7.3);
 }}
 if(page==='gallery'){
-const d=[[0,0,7,11],[7.4,0,7,11],[14.8,0,7,11]],m=[[0,0,8,10],[0,10.3,8,9],[0,19.6,8,9]];
-["<div><span class=\"t\"><b>Badminton</b><span class=\"shot\">Photo 1</span><span class=\"shot\">Photo 2</span><span class=\"shot\">Photo 3</span><span class=\"shot\">Video of playing</span></span><span class=\"t\"><b>Badminton</b><p>I don’t have powerful smashes or great height, so I read the game. In a grade 11 ROPSSAA qualifier, we moved back for deep serves, targeted a weak backhand and used cross-net shots. I reached the quarter-finals in junior girls’ doubles and the finals in senior mixed doubles, then coached a junior team of 30+.</p><p class=\"btns\"></p></span></div>", "<div><span class=\"t\"><b>Painting and Nails</b><span class=\"shot\">Photos from Instagram</span></span><span class=\"t\"><b>Painting and Nails</b><p>I like working with colour and detail. I have painted with acrylics, including a Saraswati paint-by-number, and I enjoy nail art as another small canvas.</p><p class=\"btns\"><a href=\"https://www.instagram.com/abi_artszz/\" target=\"_blank\" rel=\"noopener\">Art page</a></p></span></div>", "<div><span class=\"t\"><b>Baking and YouTube</b><span class=\"shot\">Photos from Instagram</span></span><span class=\"t\"><b>Baking and YouTube</b><p>My channel mixes baking, painting and vlogs. It is a creative space, and a way to practise shaping my thoughts in front of a camera.</p><p class=\"btns\"><a href=\"https://www.youtube.com/@mahi.s1067\" target=\"_blank\" rel=\"noopener\">My channel</a></p></span></div>"].forEach((h,i)=>{
-const template=document.createElement('template');template.innerHTML=h;
-const faces=template.content.querySelectorAll('div>span');
-faces[0].querySelectorAll('.shot').forEach(slot=>{slot.outerHTML=attachment(slot.textContent)});
-const hasMedia=faces[0].querySelector('img,video,a');
-add(d[i],m[i],hasMedia?template.innerHTML:faces[1].innerHTML,hasMedia?'f':'t');
-});
-nav([8.9,11.4,4,2.2],[2,29,4,2],'home')}
+// Short starting boxes; fit() grows each one around its text, video and photos.
+const d=[[0,0,7,5],[7.4,0,7,5],[14.8,0,7,5]],m=[[0,0,8,5],[0,5.3,8,5],[0,10.6,8,5]];
+DATA.gallery.forEach(({id,title,text,links},i)=>add(d[i],m[i],`<b>${title}</b><p>${text}</p>${links.length?`<div class="btns">${links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener" data-no-preview>${l[0]}</a>`).join('')}</div>`:''}${video(id)}${carousel(id,title)}`,'t story'));
+nav([8.9,5.4,4,2.2],[2,15.9,4,2],'home')}
 if(page==='resume'){
 add([4,0,16,13],[0,0,8,14],resumeHTML,'t doc');
 nav([20.5,0.6,3,2.4],[2,14.4,4,2],'home')}
@@ -81,7 +102,7 @@ nav([9,12.8,4,2],[2,24.9,4,2],'home')}
 const n=slugs.indexOf(page);
 if(n>=0){
 if(shot(n))add([1.5,0,10,9],[0,0,8,6],shot(n),'t proj');
-add(shot(n)?[11.8,0,10,12]:[4,0,16,12],shot(n)?[0,6.3,8,14]:[0,0,8,14],info(projects[n]),'t detail');
+add(shot(n)?[11.8,0,10,12]:[4,0,16,12],shot(n)?[0,6.3,8,14]:[0,0,8,14],info(projects[n],page),'t detail');
 if(page!=='cs50x')nav([1.5,9.4,4.8,2.4],[0,20.7,3.9,2],'projects');
 nav([6.7,9.4,4.8,2.4],[4.1,20.7,3.9,2],'home');
 if(!shot(n))B.filter(b=>b[5].includes('nav')).forEach((b,i)=>{b[0]=wide?6.7+i*5.2:b[0];b[1]=wide?12.4:14.4;});
@@ -94,7 +115,7 @@ nav([17.5,11.4,3.6,2.4],[2,17.5,4,2],'home')}
 const e=eslugs.indexOf(page);
 if(e>=0){
 if(eshot(e))add([1.5,0,10,9],[0,0,8,6],eshot(e),'t proj');
-add(eshot(e)?[11.8,0,10,12]:[4,0,16,12],eshot(e)?[0,6.3,8,14]:[0,0,8,14],info(experience[e]),'t detail');
+add(eshot(e)?[11.8,0,10,12]:[4,0,16,12],eshot(e)?[0,6.3,8,14]:[0,0,8,14],info(experience[e],page),'t detail');
 if(page!=='ccna')nav([1.5,9.4,4.8,2.4],[0,20.7,3.9,2],'experience');
 nav([6.7,9.4,4.8,2.4],[4.1,20.7,3.9,2],'home');
 if(!eshot(e))B.filter(b=>b[5].includes('nav')).forEach((b,i)=>{b[0]=wide?6.7+i*5.2:b[0];b[1]=wide?12.4:14.4;});
@@ -109,8 +130,8 @@ window.closeYouTubePreview?.(false);
 const p=page(),wide=innerWidth>=700,B=blocks(p,wide);
 const lo=k=>Math.min(...B.map(b=>b[k])),hi=(k,d)=>Math.max(...B.map(b=>b[k]+b[d]));
 const W=hi(0,2)-lo(0),H=hi(1,3)-lo(1)+3.4,m=wide?96:20;
-u=Math.max(24,wide?Math.min(72,(innerWidth-2*m)/W,(innerHeight-2*m)/H):(innerWidth-2*m)/W);
-const C=innerWidth/u,y0=wide?Math.max(.2,(innerHeight/u-H)/2):.4,dx=(C-W)/2-lo(0),dy=y0+3.4-lo(1);
+u=Math.max(24,wide?Math.min(72,(innerWidth-2*m)/W,p==='gallery'?72:(innerHeight-2*m)/H):(innerWidth-2*m)/W);
+const C=innerWidth/u,y0=wide&&p!=='gallery'?Math.max(.2,(innerHeight/u-H)/2):.4,dx=(C-W)/2-lo(0),dy=y0+3.4-lo(1);
 B.forEach(b=>{b[0]+=dx;b[1]+=dy});
 B.push([(C-W)/2,y0,W,3,`<h1>${p==='home'?'Mahi':names[p]}</h1><p>${slogans[p]}</p>`,'head']);
 const R=Math.max(innerHeight/u,y0+H+(wide?0:1));
@@ -125,23 +146,27 @@ place(el,x,y,w,h);
 // A missing file must not turn into a broken-image box.
 el.querySelectorAll('img,video').forEach(asset=>asset.addEventListener('error',()=>{
 asset.remove();
-if(type==='f'&&!el.querySelector('img,video,a')){
-const story=el.querySelector('div>span+span');
-el.innerHTML=story.innerHTML;el.className='t';el.removeAttribute('tabindex');el.onclick=null;el.onkeydown=null;
-}else if(!el.textContent.trim()&&!el.querySelector('img,video'))el.remove();
+if(!el.textContent.trim()&&!el.querySelector('img,video'))el.remove();
 },{once:true}));
-if(type==='f'){el.tabIndex=0;el.onclick=e=>{if(!e.target.closest('a,video'))el.classList.toggle('on')};el.onkeydown=e=>{if(e.key==='Enter'&&e.target===el)el.classList.toggle('on')}}
 }
-if(p==='gallery'&&DATA.cetaPhotos?.length){
-const gallery=document.createElement('section');
-gallery.className='t ceta-gallery';gallery.setAttribute('aria-labelledby','ceta-title');
-gallery.innerHTML=`<h2 id="ceta-title">CETA</h2><div class="ceta-photos">${DATA.cetaPhotos.map(photo=>`<img src="${photo.src}" srcset="${photo.small} ${photo.smallWidth}w, ${photo.src} ${photo.width}w" sizes="(min-width: 700px) 340px, calc(100vw - 70px)" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" loading="lazy" decoding="async">`).join('')}</div>`;
-const top=(y0+H)*u+24;
-gallery.style.cssText=`left:${(C-W)/2*u+3}px;top:${top}px;width:${W*u-6}px;height:auto`;
-gallery.dataset.d=1;wall.append(gallery);all.push(gallery);
-wall.style.height=`${top+gallery.offsetHeight+32}px`;
+all.forEach(el=>el.box=[el.offsetTop,el.offsetHeight]);
+wall.querySelectorAll('.carousel').forEach(startCarousel);
+fit();
 }
+// Story and detail boxes grow to show everything in them; whatever sits below moves down.
+function fit(){
+const p=page();if(p!=='gallery'&&!slugs.includes(p)&&!eslugs.includes(p))return;
+const done=[];let end=0;
+for(const el of [...all].filter(el=>el.isConnected).sort((a,b)=>a.box[0]-b.box[0])){
+const [top,height]=el.box,push=Math.max(0,...done.filter(d=>d.bottom<=top+8).map(d=>d.push));
+let grown=height;
+if(el.matches('.story,.detail')){el.style.height='auto';grown=Math.max(height,el.offsetHeight+1);el.style.height=grown+'px'}
+el.style.top=top+push+'px';
+done.push({bottom:top+height,push:push+grown-height});end=Math.max(end,top+push+grown);
 }
+wall.style.height=Math.max(innerHeight,end+32)+'px';
+}
+document.fonts?.ready.then(()=>fit());
 const edge='perspective(600px) rotateY(90deg)';
 const flip=out=>all.map(el=>el.animate(out?[{transform:'none'},{transform:edge}]:[{transform:edge},{transform:'none'}],{duration:240,delay:el.dataset.d*350,fill:'both'}).finished);
 let run=0;
@@ -179,7 +204,7 @@ render();
   let anchor = null, pinned = false, timer, controller, hoverSuppressedUntil = 0;
   function youtubeLink(target) {
     const a = target.closest?.('a[href]');
-    if (!a || dialog.contains(a)) return null;
+    if (!a || dialog.contains(a) || a.hasAttribute('data-no-preview')) return null;
     try {
       const u = new URL(a.href);
       return /^https?:$/.test(u.protocol) && hosts.has(u.host.toLowerCase()) ? a : null;
@@ -240,6 +265,18 @@ render();
       article.append(button, title); content.append(article);
     }
   }
+  // A card on the page already shows the picture and title, so a click plays it.
+  function playCard(a) {
+    close(false);
+    anchor = a;
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-expanded', 'true');
+    dialog.querySelector('.yt-original').href = a.href;
+    const {video: id, title} = a.dataset;
+    showData({kind: 'video', videos: [{id, title, thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}]});
+    dialog.show();
+    play({id, title}, content.querySelector('.yt-play'));
+  }
   async function open(a, modal = false) {
     clearTimeout(timer);
     if (anchor === a && dialog.open) { if (modal) pin(); return; }
@@ -284,7 +321,7 @@ render();
   document.addEventListener('pointerover', event => {
     if (event.pointerType === 'touch' || pinned || performance.now() < hoverSuppressedUntil) return;
     const a = youtubeLink(event.target);
-    if (a) open(a);
+    if (a && !a.dataset.video) open(a);
   });
   document.addEventListener('pointerout', event => {
     const a = youtubeLink(event.target);
@@ -295,7 +332,8 @@ render();
   document.addEventListener('click', event => {
     const a = youtubeLink(event.target);
     if (!a || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault(); open(a, true);
+    event.preventDefault();
+    if (a.dataset.video) playCard(a); else open(a, true);
   }, true);
   dialog.querySelector('.yt-close').addEventListener('click', () => close());
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });

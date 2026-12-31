@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
 from flask import Flask, abort, render_template, url_for
 
@@ -9,6 +9,8 @@ from youtube_preview import youtube
 app = Flask(__name__)
 app.register_blueprint(youtube)
 CONTENT = Path(__file__).parent / "content.json"
+PHOTOS = Path(__file__).parent / "static/images/photos"
+PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 SECTIONS = {
     "about": "About me",
     "gallery": "Beyond code",
@@ -19,7 +21,28 @@ SECTIONS = {
 
 
 def load_content():
-    return json.loads(CONTENT.read_text(encoding="utf-8"))
+    data = json.loads(CONTENT.read_text(encoding="utf-8"))
+    add_folder_photos(data)
+    return data
+
+
+def add_folder_photos(data):
+    """Photos dropped in static/images/photos/<page or gallery id>/ join its carousel."""
+    names = {item["id"]: item["title"] for item in data["gallery"]}
+    names.update((slug, item[0].split(",")[0]) for slug, item in zip(data["slugs"], data["projects"]))
+    names.update(zip(data["eslugs"], data["eshort"]))
+    for folder in sorted(PHOTOS.iterdir()):
+        # "CSSA" and "painting_nails" are fine for "cssa" and "painting-nails".
+        key = folder.name.lower().replace("_", "-").replace(" ", "-")
+        if key not in names or not folder.is_dir():
+            continue
+        album = data["albums"].setdefault(key, [])
+        # "original" marks a full-size upload that a smaller web copy stands in for.
+        listed = {photo[field] for photo in album for field in ("src", "original") if field in photo}
+        for file in sorted(folder.iterdir(), key=lambda f: f.name.lower()):
+            src = f"/static/images/photos/{quote(folder.name)}/{quote(file.name)}"
+            if file.suffix.lower() in PHOTO_TYPES and src not in listed:
+                album.append({"src": src, "alt": f"{names[key]}, photo {len(album) + 1}"})
 
 
 # Keep this copy aligned with the existing text in static/js/site.js.
@@ -31,11 +54,6 @@ INTRO = {
     "experience": "Where I’ve contributed.",
     "projects": "Things I’ve built.",
 }
-GALLERY = [
-    ("Badminton", "I don’t have powerful smashes or great height, so I read the game. In a grade 11 ROPSSAA qualifier, we moved back for deep serves, targeted a weak backhand and used cross-net shots. I reached the quarter-finals in junior girls’ doubles and the finals in senior mixed doubles, then coached a junior team of 30+.", []),
-    ("Painting and Nails", "I like working with colour and detail. I have painted with acrylics, including a Saraswati paint-by-number, and I enjoy nail art as another small canvas.", [("Art page", "https://www.instagram.com/abi_artszz/")]),
-    ("Baking and YouTube", "My channel mixes baking, painting and vlogs. It is a creative space, and a way to practise shaping my thoughts in front of a camera.", [("My channel", "https://www.youtube.com/@mahi.s1067")]),
-]
 
 
 def page_metadata(page, title, data, details):
@@ -77,7 +95,7 @@ def show(page="home"):
         sections=SECTIONS, details=details,
         project_items=list(zip(data["slugs"], data["projects"])),
         experience_items=list(zip(data["eslugs"], data["experience"])),
-        gallery=GALLERY,
+        gallery=data["gallery"], videos=data["videos"],
     )
 
 

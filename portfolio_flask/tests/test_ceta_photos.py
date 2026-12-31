@@ -20,11 +20,11 @@ def chunks(path):
 
 class CetaPhotosTest(unittest.TestCase):
     def test_seven_web_photos_with_responsive_sizes(self):
-        photos = json.loads((ROOT / "content.json").read_text())["cetaPhotos"]
+        photos = json.loads((ROOT / "content.json").read_text())["albums"]["growth-tree"]
         self.assertEqual(len(photos), 7)
         self.assertEqual(len({p["src"] for p in photos}), 7)
         for photo in photos:
-            self.assertTrue(photo["alt"].startswith("CETA"))
+            self.assertTrue(photo["alt"].startswith("Growth Tree"))
             self.assertGreater(photo["smallWidth"], 0)
             self.assertLess(photo["smallWidth"], photo["width"])
             self.assertLessEqual(max(photo["width"], photo["height"]), 1280)

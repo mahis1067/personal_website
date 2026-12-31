@@ -26,6 +26,9 @@
 .server-content a { color: inherit; }
 </style>
 </head><body>
+{% macro video_link(key) %}
+{% if key in videos %}<p><a href="https://youtu.be/{{ videos[key].id }}" target="_blank" rel="noopener">Watch: {{ videos[key].title }} ↗</a></p>{% endif %}
+{% endmacro %}
 {% macro item_content(item) %}
 <p>{{ item[1] }}</p>
 {% if item[2] %}<p>{{ item[2]|join(', ') }}</p>{% endif %}
@@ -40,6 +43,7 @@
 {% if page in details %}
 <h2>{{ details[page][0] }}</h2>
 {{ item_content(details[page]) }}
+{{ video_link(page) }}
 {% endif %}
 {% if page in ['home', 'about'] %}
 {% if page == 'home' %}<p>Recently built Minigit, a Git-style version control system, in Python.</p>{% endif %}
@@ -49,9 +53,10 @@
 <p><a href="/ccna">CCNA</a>, Google AI Essentials, <a href="/cs50x">CS50x</a></p>
 {% endif %}
 {% if page == 'gallery' %}
-{% for heading, text, links in gallery %}
-<section><h2>{{ heading }}</h2><p>{{ text }}</p>
-{% for label, href in links %}<p><a href="{{ href }}" target="_blank" rel="noopener">{{ label }}</a></p>{% endfor %}
+{% for item in gallery %}
+<section><h2>{{ item.title }}</h2><p>{{ item.text }}</p>
+{% for label, href in item.links %}<p><a href="{{ href }}" target="_blank" rel="noopener">{{ label }}</a></p>{% endfor %}
+{{ video_link(item.id) }}
 </section>
 {% endfor %}
 {% endif %}

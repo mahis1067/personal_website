@@ -70,8 +70,14 @@ with sync_playwright() as pw:
         expect(dialog).not_to_be_visible()
         expect(dialog.locator("iframe")).to_have_count(0)
         expect(demo).to_be_focused()
-        # Without card photos, the story and its link show without a flip.
-        page.goto(base + "/gallery")
+        # Channel links still preview unless they carry data-no-preview.
+        page.goto(base + "/about")
+        page.evaluate("""() => {
+          const a = document.createElement('a');
+          a.href = 'https://www.youtube.com/@mahi.s1067';
+          a.textContent = 'My channel';
+          document.body.append(a);
+        }""")
         channel = page.get_by_role("link", name="My channel")
         channel.focus()
         page.keyboard.press("Enter")
