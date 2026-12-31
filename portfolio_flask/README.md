@@ -1,12 +1,64 @@
 # Mahi Shah portfolio
 
 ## Run locally
+From the repository root:
+
+    cd portfolio_flask
     python -m venv .venv
     source .venv/bin/activate      # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
     python app.py
 
 Open http://127.0.0.1:5000
+
+Debug mode is off by default. For local development only, use
+`python -m flask --app app run --debug` instead of `python app.py`.
+The built-in Flask server is for local development, not production hosting.
+
+## Host on Vercel (suggested option)
+
+This repository includes a Flask preset in `vercel.json`. Vercel imports the
+top-level `app` object from `app.py` as a WSGI application; it does not start
+the development server. Flask serves the page routes and `/static/` assets,
+including the resume PDF, CSS, JavaScript and images. No build step, generated
+output directory, environment variables or secrets are required.
+
+To deploy it yourself after this change is merged:
+
+1. Sign in to [Vercel](https://vercel.com/new) with GitHub and import
+   `mahis1067/personal_website`. Grant access to this repository if prompted.
+2. Set **Root Directory** to **`portfolio_flask`** (not the repository root).
+   The configuration, requirements, content, templates and assets all live there.
+3. Confirm the **Framework Preset** is **Flask**. Leave Build Command, Install
+   Command and Output Directory at their defaults; Vercel installs
+   `requirements.txt` and detects `app.py`. Do not set a `python app.py` start
+   command or enable `FLASK_DEBUG`.
+4. Select **Deploy**. This publishes the selected branch; importing `main`
+   normally creates a production deployment. For a preview first, deploy a
+   non-production branch. Check the build logs if installation or import fails.
+5. Open the generated deployment URL. Navigate from Home to a project and an
+   experience, then refresh each deep link. Open Resume and confirm that the
+   PDF loads. Check `/static/css/style.css` and `/static/js/site.js` directly.
+   An unknown page should return 404.
+6. Confirm the Production Branch is `main` before relying on automatic deploys:
+   future pushes to that branch will redeploy production. Other branches get
+   previews. If you started with a preview, use Vercel's production deployment
+   controls when satisfied. A custom domain is optional and can be added later
+   under Project Settings.
+
+No deployment has been made by adding this configuration. Vercel is optional;
+any WSGI host can import `app:app` with its working directory set to
+`portfolio_flask`. See the [official Flask hosting guide](https://vercel.com/docs/frameworks/backend/flask).
+
+## Hosting checks
+
+From `portfolio_flask`, with the dependencies installed:
+
+    python -m unittest discover -s tests -p 'test_hosting.py' -v
+
+These checks exercise the WSGI app without starting the debug server, from a
+different working directory. They cover all content routes, static assets,
+missing URLs, the Vercel preset and debug defaults. They do not deploy to Vercel.
 
 ## Edit
 - `content.json`: project and experience text. Each entry is [title, date, tags, metric, description, document placeholders, links].
