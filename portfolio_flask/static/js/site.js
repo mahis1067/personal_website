@@ -4,13 +4,26 @@ const experience=DATA.experience;
 const projects=DATA.projects;
 const slugs=DATA.slugs;
 // Preview image paths are set in content.json
-const previews=DATA.previews;
+const previews=DATA.previews||{};
+// Keep document labels as a to-do list; publish them by adding a matching
+// entry to content.json's optional "media" map: {"Slideshow PDF": "/static/slides.pdf"}.
+const media=DATA.media||{};
+const escapeAttr=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const image=(src,label,cls='prev')=>src?`<img class="${cls}" src="${escapeAttr(src)}" alt="${escapeAttr(label)}">`:'';
+const attachment=label=>{
+const src=media[label];
+if(typeof src!=='string'||!src.trim())return '';
+const href=escapeAttr(src),name=escapeAttr(label);
+if(/\.(png|jpe?g|gif|webp|avif|svg)(?:[?#]|$)/i.test(src))return image(src,label,'attachment');
+if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(src))return `<video class="attachment" src="${href}" controls preload="metadata" aria-label="${name}"></video>`;
+return `<p class="btns"><a href="${href}" target="_blank" rel="noopener">${name} ↗</a></p>`;
+};
 const short=x=>x[0].split(',')[0];
-const shot=i=>previews[slugs[i]]?`<img class="prev" src="${previews[slugs[i]]}" alt="${short(projects[i])} preview">`:'<span class="prev">Image preview</span>';
-const info=([t,meta,tags,m,text,docs,links])=>`<b>${t}</b><p class="meta">${meta}</p><p class="tags">${tags.map(v=>`<span>${v}</span>`).join('')}</p>${m?`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`:''}<p>${text}</p>${docs.map(v=>`<div class="shot">${v}</div>`).join('')}<div class="btns">${links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>`;
+const shot=i=>image(previews[slugs[i]],`${short(projects[i])} preview`);
+const info=([t,meta,tags,m,text,docs,links])=>`<b>${t}</b><p class="meta">${meta}</p><p class="tags">${tags.map(v=>`<span>${v}</span>`).join('')}</p>${m?`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`:''}<p>${text}</p>${docs.map(attachment).join('')}<div class="btns">${links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>`;
 const eslugs=DATA.eslugs;
 const eshort=DATA.eshort;
-const eshot=i=>previews[eslugs[i]]?`<img class="prev" src="${previews[eslugs[i]]}" alt="${eshort[i]} preview">`:'<span class="prev">Image preview</span>';
+const eshot=i=>image(previews[eslugs[i]],`${eshort[i]} preview`);
 const L=(h,p,inner)=>`<a class="rs" href="/${h}"${p==null?'':` data-p="${p}"`}>${inner}</a>`;
 const resumeHTML=`<h2>Mahi Shah</h2><p>mahi.shah1067@gmail.com · Brampton, ON</p><p class="btns"><a download="Mahi_Shah_Resume.pdf" href="/static/Mahi_Shah_Resume.pdf">Download PDF</a></p><p class="hint">Hover a section, then click to open it on the site.</p>
 <h3>Education</h3>${L('about',null,'<p><strong>BSc. Computer Science Specialist</strong>, University of Toronto, 2025 to 2029. CGPA 3.78/4.0</p><ul><li>Principal’s of Woodsworth College Admission Scholarship</li><li>Dean’s List Scholar 2026</li></ul>')}
@@ -31,21 +44,31 @@ function blocks(page,wide){
 const B=[],add=(d,m,html,type='t',to)=>B.push([...(wide?d:m),html,type,to]);
 const nav=(d,m,id)=>add(d,m,`<b>${names[id]}</b>`,'t nav',id);
 if(page==='home'){
-add([8,2,8,11],[0,0,8,7],'<p>Your photo here</p><p>Recently built Minigit, a Git-style version control system, in Python.</p>','t photo');
+add([8,2,8,11],[0,0,8,7],image(previews.home,'Mahi Shah')+'<p>Recently built Minigit, a Git-style version control system, in Python.</p>',previews.home?'t photo proj':'t');
 nav([1,2,6.6,5.4],[0,7.4,3.8,2.6],'projects');nav([1,7.8,6.6,2.6],[0,10.4,3.8,2.4],'experience');nav([1,10.8,6.6,2.2],[0,13.2,3.8,3],'gallery');
 nav([16.4,2,6.6,3.4],[4.2,7.4,3.8,2.6],'resume');nav([16.4,5.8,6.6,3.2],[4.2,10.4,3.8,2.4],'about');
 add([16.4,9.4,6.6,3.6],[4.2,13.2,3.8,3],'<b>Certificates</b><p><a href="/ccna">CCNA</a>, Cisco, Jul 2026</p><p><a href="/cs50x">CS50x</a>, Harvard, Sep 2024</p>');
 add([1,13.4,22,1.6],[0,16.5,8,1.8],contact,'foot')}
 if(page==='about'){
-add([4,0,6.5,9],[.5,0,7,7],'<b>Photo</b>','t photo');
+if(previews.about)add([4,0,6.5,9],[.5,0,7,7],image(previews.about,'Mahi Shah'),'t photo proj');
 add([10.8,.8,6,5.4],[0,7.3,8,4.4],'<b>About</b><p>Computer Science Specialist at U of T (2025 to 2029), from Brampton. Dean’s List 2026. Off the keyboard, I play badminton and paint.</p>');
 add([17.1,1.8,4,4.4],[.4,17.3,7,2.5],'<b>Contact</b>'+contact);
 add([10.8,6.5,5,4.4],[0,12,4.8,5],'<b>Skills</b><p>Python, Java, C++, SQL, R, HTML/CSS, Flask, git, REST APIs, Supabase</p>');
 add([16.1,6.5,4.6,3.6],[5.1,12.4,2.9,4.6],'<b style="font-size:.9rem">Certifications</b><p>CCNA, Google AI Essentials, CS50x</p>');
-nav([5.8,9.3,4.4,2.6],[2,20.1,4,2],'home')}
+nav([5.8,9.3,4.4,2.6],[2,20.1,4,2],'home');
+if(!previews.about){
+if(wide){B[0][0]=5;B[1][0]=11.3;B[2][0]=5;B[3][0]=10.3;B[4][0]=8;B[4][1]=11.3;}
+else B.forEach(b=>b[1]-=7.3);
+}}
 if(page==='gallery'){
 const d=[[0,0,7,11],[7.4,0,7,11],[14.8,0,7,11]],m=[[0,0,8,10],[0,10.3,8,9],[0,19.6,8,9]];
-["<div><span class=\"t\"><b>Badminton</b><span class=\"shot\">Photo 1</span><span class=\"shot\">Photo 2</span><span class=\"shot\">Photo 3</span><span class=\"shot\">Video of playing</span></span><span class=\"t\"><b>Badminton</b><p>I don’t have powerful smashes or great height, so I read the game. In a grade 11 ROPSSAA qualifier, we moved back for deep serves, targeted a weak backhand and used cross-net shots. I reached the quarter-finals in junior girls’ doubles and the finals in senior mixed doubles, then coached a junior team of 30+.</p><p class=\"btns\"></p></span></div>", "<div><span class=\"t\"><b>Painting and Nails</b><span class=\"shot\">Photos from Instagram</span></span><span class=\"t\"><b>Painting and Nails</b><p>I like working with colour and detail. I have painted with acrylics, including a Saraswati paint-by-number, and I enjoy nail art as another small canvas.</p><p class=\"btns\"><a href=\"https://www.instagram.com/abi_artszz/\" target=\"_blank\" rel=\"noopener\">Art page</a></p></span></div>", "<div><span class=\"t\"><b>Baking and YouTube</b><span class=\"shot\">Photos from Instagram</span></span><span class=\"t\"><b>Baking and YouTube</b><p>My channel mixes baking, painting and vlogs. It is a creative space, and a way to practise shaping my thoughts in front of a camera.</p><p class=\"btns\"><a href=\"https://www.youtube.com/@mahi.s1067\" target=\"_blank\" rel=\"noopener\">My channel</a></p></span></div>"].forEach((h,i)=>add(d[i],m[i],h,'f'));
+["<div><span class=\"t\"><b>Badminton</b><span class=\"shot\">Photo 1</span><span class=\"shot\">Photo 2</span><span class=\"shot\">Photo 3</span><span class=\"shot\">Video of playing</span></span><span class=\"t\"><b>Badminton</b><p>I don’t have powerful smashes or great height, so I read the game. In a grade 11 ROPSSAA qualifier, we moved back for deep serves, targeted a weak backhand and used cross-net shots. I reached the quarter-finals in junior girls’ doubles and the finals in senior mixed doubles, then coached a junior team of 30+.</p><p class=\"btns\"></p></span></div>", "<div><span class=\"t\"><b>Painting and Nails</b><span class=\"shot\">Photos from Instagram</span></span><span class=\"t\"><b>Painting and Nails</b><p>I like working with colour and detail. I have painted with acrylics, including a Saraswati paint-by-number, and I enjoy nail art as another small canvas.</p><p class=\"btns\"><a href=\"https://www.instagram.com/abi_artszz/\" target=\"_blank\" rel=\"noopener\">Art page</a></p></span></div>", "<div><span class=\"t\"><b>Baking and YouTube</b><span class=\"shot\">Photos from Instagram</span></span><span class=\"t\"><b>Baking and YouTube</b><p>My channel mixes baking, painting and vlogs. It is a creative space, and a way to practise shaping my thoughts in front of a camera.</p><p class=\"btns\"><a href=\"https://www.youtube.com/@mahi.s1067\" target=\"_blank\" rel=\"noopener\">My channel</a></p></span></div>"].forEach((h,i)=>{
+const template=document.createElement('template');template.innerHTML=h;
+const faces=template.content.querySelectorAll('div>span');
+faces[0].querySelectorAll('.shot').forEach(slot=>{slot.outerHTML=attachment(slot.textContent)});
+const hasMedia=faces[0].querySelector('img,video,a');
+add(d[i],m[i],hasMedia?template.innerHTML:faces[1].innerHTML,hasMedia?'f':'t');
+});
 nav([8.9,11.4,4,2.2],[2,29,4,2],'home')}
 if(page==='resume'){
 add([4,0,16,13],[0,0,8,14],resumeHTML,'t doc');
@@ -57,10 +80,12 @@ projects.forEach((x,i)=>add(d[i],m[i],shot(i)+`<b>${short(x)}</b>`,'t nav proj',
 nav([9,12.8,4,2],[2,24.9,4,2],'home')}
 const n=slugs.indexOf(page);
 if(n>=0){
-add([1.5,0,10,9],[0,0,8,6],shot(n),'t proj');
-add([11.8,0,10,12],[0,6.3,8,14],info(projects[n]),'t detail');
+if(shot(n))add([1.5,0,10,9],[0,0,8,6],shot(n),'t proj');
+add(shot(n)?[11.8,0,10,12]:[4,0,16,12],shot(n)?[0,6.3,8,14]:[0,0,8,14],info(projects[n]),'t detail');
 if(page!=='cs50x')nav([1.5,9.4,4.8,2.4],[0,20.7,3.9,2],'projects');
-nav([6.7,9.4,4.8,2.4],[4.1,20.7,3.9,2],'home')}
+nav([6.7,9.4,4.8,2.4],[4.1,20.7,3.9,2],'home');
+if(!shot(n))B.filter(b=>b[5].includes('nav')).forEach((b,i)=>{b[0]=wide?6.7+i*5.2:b[0];b[1]=wide?12.4:14.4;});
+}
 if(page==='experience'){
 const d=[[0,0,9,7.4],[9.4,.7,9,7.4],[1.2,7.8,7.6,5.6],[9.4,8.5,7.6,5.4]],
 m=[[0,0,8,6],[0,6.3,8,6],[0,12.6,3.9,4.6],[4.1,12.6,3.9,4.6]];
@@ -68,10 +93,12 @@ experience.forEach((x,i)=>add(d[i],m[i],eshot(i)+`<b>${eshort[i]}</b>`,'t nav pr
 nav([17.5,11.4,3.6,2.4],[2,17.5,4,2],'home')}
 const e=eslugs.indexOf(page);
 if(e>=0){
-add([1.5,0,10,9],[0,0,8,6],eshot(e),'t proj');
-add([11.8,0,10,12],[0,6.3,8,14],info(experience[e]),'t detail');
+if(eshot(e))add([1.5,0,10,9],[0,0,8,6],eshot(e),'t proj');
+add(eshot(e)?[11.8,0,10,12]:[4,0,16,12],eshot(e)?[0,6.3,8,14]:[0,0,8,14],info(experience[e]),'t detail');
 if(page!=='ccna')nav([1.5,9.4,4.8,2.4],[0,20.7,3.9,2],'experience');
-nav([6.7,9.4,4.8,2.4],[4.1,20.7,3.9,2],'home')}
+nav([6.7,9.4,4.8,2.4],[4.1,20.7,3.9,2],'home');
+if(!eshot(e))B.filter(b=>b[5].includes('nav')).forEach((b,i)=>{b[0]=wide?6.7+i*5.2:b[0];b[1]=wide?12.4:14.4;});
+}
 return B}
 slugs.forEach((k,i)=>{names[k]=short(projects[i]);slogans[k]=projects[i][1]});
 eslugs.forEach((k,i)=>{names[k]=eshort[i];slogans[k]=experience[i][1]});
@@ -96,7 +123,17 @@ const link=type.includes('nav')||type.includes('feat'),btn=type.includes('pick')
 el.className=type;el.innerHTML=html;if(link){const ext=String(to).startsWith('http');el.href=ext?to:url(to);if(ext){el.target='_blank';el.rel='noopener'}}
 place(el,x,y,w,h);
 if(type==='f'){el.tabIndex=0;el.onclick=e=>{if(!e.target.closest('a'))el.classList.toggle('on')};el.onkeydown=e=>{if(e.key==='Enter'&&e.target===el)el.classList.toggle('on')}}
-}}
+}
+if(p==='gallery'&&DATA.cetaPhotos?.length){
+const gallery=document.createElement('section');
+gallery.className='t ceta-gallery';gallery.setAttribute('aria-labelledby','ceta-title');
+gallery.innerHTML=`<h2 id="ceta-title">CETA</h2><div class="ceta-photos">${DATA.cetaPhotos.map(photo=>`<img src="${photo.src}" srcset="${photo.small} ${photo.smallWidth}w, ${photo.src} ${photo.width}w" sizes="(min-width: 700px) 340px, calc(100vw - 70px)" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" loading="lazy" decoding="async">`).join('')}</div>`;
+const top=(y0+H)*u+24;
+gallery.style.cssText=`left:${(C-W)/2*u+3}px;top:${top}px;width:${W*u-6}px;height:auto`;
+gallery.dataset.d=1;wall.append(gallery);all.push(gallery);
+wall.style.height=`${top+gallery.offsetHeight+32}px`;
+}
+}
 const edge='perspective(600px) rotateY(90deg)';
 const flip=out=>all.map(el=>el.animate(out?[{transform:'none'},{transform:edge}]:[{transform:edge},{transform:'none'}],{duration:240,delay:el.dataset.d*350,fill:'both'}).finished);
 let run=0;
