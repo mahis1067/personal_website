@@ -96,6 +96,10 @@ class LinkPreviewTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn(expected, self.document(path).text)
 
+    def test_resume_description_preserves_degree_abbreviation(self):
+        description = self.document("/resume").meta["description"]
+        self.assertIn("BSc. Computer Science Specialist", description)
+
     def test_request_origin_is_not_hard_coded(self):
         doc = self.document("/about", origin="https://another.example")
         self.assertEqual(doc.canonical, "https://another.example/about")

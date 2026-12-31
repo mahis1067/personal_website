@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from urllib.parse import urljoin
 
 from flask import Flask, abort, render_template, url_for
 
@@ -35,9 +36,8 @@ GALLERY = [
 
 
 def page_metadata(page, title, data, details):
-    description = details[page][4] if page in details else INTRO[page]
-    # The first sentence keeps previews concise without inventing new copy.
-    description = description.split(". ", 1)[0]
+    # Use the first detail sentence; preserve section copy (including BSc.).
+    description = details[page][4].split(". ", 1)[0] if page in details else INTRO[page]
     if not description.endswith("."):
         description += "."
     metadata = {
@@ -48,7 +48,6 @@ def page_metadata(page, title, data, details):
     image = data.get("previews", {}).get(page)
     if image:
         # Resolve existing relative preview paths against the current site.
-        from urllib.parse import urljoin
         metadata["image"] = urljoin(metadata["url"], image)
     return metadata
 
