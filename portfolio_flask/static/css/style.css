@@ -69,6 +69,7 @@ a.proj{transition:transform .25s}a.proj:hover{transform:translateY(-8px)}
 @media(max-width:699px){.yt-preview:not(:modal){inset:auto 14px 14px;margin:0}.yt-content{padding:12px}}
 
 .proj:not(:has(.prev)){justify-content:center}
+.cover{display:block;margin:10px 0;border:1px solid #d9d0f0;border-radius:4px;overflow:hidden}.cover .attachment{margin:0}.cover:hover{opacity:.9}
 .attachment{display:block;width:100%;height:auto;margin:8px 0;border-radius:4px}
 .video-card{display:block;margin-top:14px;color:var(--ink);text-decoration:none}
 .video-thumb{position:relative;display:block;aspect-ratio:16/9;background:#241d3d;border-radius:4px;overflow:hidden}

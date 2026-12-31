@@ -1,6 +1,7 @@
 """Videos and photo carousels sit on the right pages and survive missing files."""
 
 import json
+import time
 from urllib.parse import unquote
 
 import pytest
@@ -116,7 +117,7 @@ def test_published_files_exist_and_certificates_are_linked(page, live_server_url
         assert (portfolio.CONTENT.parent / unquote(src).lstrip("/")).is_file(), src
     for path, label in [("ccna", "CCNA certificate"), ("cs50x", "CS50x certificate")]:
         page.goto(f"{live_server_url}/{path}")
-        link = page.get_by_role("link", name=label)
+        link = page.locator(".btns").get_by_role("link", name=label)
         assert page.request.get(live_server_url + link.get_attribute("href")).ok
 
 
@@ -151,3 +152,34 @@ def test_portrait_loads_on_home_and_about(page, live_server_url, path, width):
     portrait.evaluate("img => img.decode()")
     box = portrait.bounding_box()
     assert box["width"] >= 150 and box["height"] >= 150
+
+
+@pytest.mark.parametrize("width", [1280, 390])
+@pytest.mark.parametrize("path, label", [("ccna", "CCNA certificate"), ("cs50x", "CS50x certificate")])
+def test_certificate_photo_shows_and_opens_the_pdf(page, live_server_url, path, label, width):
+    page.set_viewport_size({"width": width, "height": 844})
+    # A slow photo must still end up fully visible, not cut off at the bottom of the box.
+    page.route("**/*-certificate.webp", lambda route: (time.sleep(0.6), route.continue_()))
+    page.goto(f"{live_server_url}/{path}", wait_until="domcontentloaded")
+    photo = page.get_by_role("img", name=label)
+    expect(photo).to_have_count(1)
+    page.wait_for_function("document.querySelector('.cover img').naturalWidth > 0")
+    assert photo.bounding_box()["width"] > 250
+    href = page.locator(".cover").get_attribute("href")
+    assert href == portfolio.load_content()["media"][label]
+    assert page.locator(".detail").evaluate("el => el.scrollHeight <= el.clientHeight + 1")
+
+
+@pytest.mark.parametrize("size", [(1280, 800), (1536, 730), (1920, 1080)])
+def test_beyond_code_is_the_same_scale_as_home(page, live_server_url, size):
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    scales, heading_tops = [], []
+    for path, box in [("", ".photo"), ("gallery", ".story")]:
+        page.goto(f"{live_server_url}/{path}")
+        font = page.locator("#wall").evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+        heading_tops.append(page.locator("#wall h1").bounding_box()["y"])
+        scales.append((font, page.locator(box).first.bounding_box()["width"]))
+    (home_font, home_box), (font, box) = scales
+    assert heading_tops[0] == pytest.approx(heading_tops[1], abs=2)
+    assert font == pytest.approx(home_font, abs=0.1)
+    assert box <= home_box
