@@ -139,3 +139,15 @@ def test_currensee_is_spelled_the_same_everywhere(page, live_server_url):
         page.goto(f"{live_server_url}/{path}")
         expect(page.locator("#wall")).to_contain_text("CurrenSee")
         expect(page.locator("#wall")).not_to_contain_text("CurenSee")
+
+
+@pytest.mark.parametrize("width", [1280, 390])
+@pytest.mark.parametrize("path", ["", "about"])
+def test_portrait_loads_on_home_and_about(page, live_server_url, path, width):
+    page.set_viewport_size({"width": width, "height": 844})
+    page.goto(f"{live_server_url}/{path}")
+    portrait = page.get_by_role("img", name="Mahi Shah")
+    expect(portrait).to_have_count(1)
+    portrait.evaluate("img => img.decode()")
+    box = portrait.bounding_box()
+    assert box["width"] >= 150 and box["height"] >= 150

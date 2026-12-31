@@ -65,7 +65,10 @@ class LinkPreviewTests(unittest.TestCase):
                 self.assertEqual(doc.canonical, "https://portfolio.example/" + page)
                 self.assertEqual(doc.meta["og:url"], doc.canonical)
                 self.assertEqual(doc.meta["twitter:card"], "summary")
-                self.assertNotIn("og:image", doc.meta)
+                if page in ("", "about"):
+                    self.assertEqual(doc.meta["og:image"], "https://portfolio.example/static/images/mahi-shah.jpg")
+                else:
+                    self.assertNotIn("og:image", doc.meta)
                 self.assertGreater(len(doc.text), 80)
         self.assertEqual(len(set(descriptions)), 19)
 
