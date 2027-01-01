@@ -8,6 +8,10 @@ const previews=DATA.previews||{};
 // entry to content.json's optional "media" map: {"Slideshow PDF": "/static/slides.pdf"}.
 const media=DATA.media||{};
 const escapeAttr=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spotify=DATA.spotify;
+const spotifyTracks=spotify.tracks;
+const songOfTheDay=spotifyTracks[Math.floor(Date.now()/86400000)%spotifyTracks.length];
+const spotifyCard=`<b>Song of the day</b><iframe class="spotify-player" title="Spotify song of the day" src="https://open.spotify.com/embed/track/${escapeAttr(songOfTheDay)}?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p class="spotify-links"><a href="${escapeAttr(spotify.playlistUrl)}" target="_blank" rel="noopener">Top 50 playlist ↗</a> · <a href="/ccna">CCNA</a> · <a href="/cs50x">CS50x</a></p>`;
 const image=(src,label,cls='prev')=>src?`<img class="${cls}" src="${escapeAttr(src)}" alt="${escapeAttr(label)}">`:'';
 const attachment=label=>{
 const src=media[label];
@@ -70,11 +74,11 @@ function blocks(page,wide){
 const B=[],add=(d,m,html,type='t',to)=>B.push([...(wide?d:m),html,type,to]);
 const nav=(d,m,id)=>add(d,m,`<b>${names[id]}</b>`,'t nav',id);
 if(page==='home'){
-add([8,2,8,11],[0,0,8,7],image(previews.home,'Mahi Shah')+'<p>Recently built Minigit, a Git-style version control system, in Python.</p>',previews.home?'t photo proj':'t');
+add([8,2,8,11],[0,0,8,7],image(previews.home,'Mahi Shah')+'<p>Always looking to learn something new :)</p>',previews.home?'t photo proj':'t');
 nav([1,2,6.6,5.4],[0,7.4,3.8,2.6],'projects');nav([1,7.8,6.6,2.6],[0,10.4,3.8,2.4],'experience');nav([1,10.8,6.6,2.2],[0,13.2,3.8,3],'gallery');
 nav([16.4,2,6.6,3.4],[4.2,7.4,3.8,2.6],'resume');nav([16.4,5.8,6.6,3.2],[4.2,10.4,3.8,2.4],'about');
-add([16.4,9.4,6.6,3.6],[4.2,13.2,3.8,3],'<b>Certificates</b><p><a href="/ccna">CCNA</a>, Cisco, Jul 2026</p><p><a href="/cs50x">CS50x</a>, Harvard, Sep 2024</p>');
-add([1,13.4,22,1.6],[0,16.5,8,1.8],contact,'foot')}
+add([16.4,9.4,6.6,4.2],[4.2,13.2,3.8,4.4],spotifyCard);
+add([1,14,22,1.6],[0,18,8,1.8],contact,'foot')}
 if(page==='about'){
 if(previews.about)add([4,0,6.5,9],[.5,0,7,7],image(previews.about,'Mahi Shah'),'t photo proj');
 add([10.8,.8,6,5.4],[0,7.3,8,4.4],'<b>About</b><p>Computer Science Specialist at U of T (2025 to 2029), from Brampton. Dean’s List 2026. Off the keyboard, I play badminton and paint.</p>');
@@ -124,25 +128,27 @@ return B}
 slugs.forEach((k,i)=>{names[k]=short(projects[i]);slogans[k]=projects[i][1]});
 eslugs.forEach((k,i)=>{names[k]=eshort[i];slogans[k]=experience[i][1]});
 const wall=document.getElementById('wall'),page=()=>names[location.pathname.slice(1)]?location.pathname.slice(1):'home';
-let u,all=[],cyc;
+let u,all=[],cyc,firstRender=true;
 function render(){
 window.closeYouTubePreview?.(false);
 const p=page(),wide=innerWidth>=700,B=blocks(p,wide);
 const lo=k=>Math.min(...B.map(b=>b[k])),hi=(k,d)=>Math.max(...B.map(b=>b[k]+b[d]));
 const W=hi(0,2)-lo(0),H=hi(1,3)-lo(1)+3.4,m=wide?96:20;
-u=Math.max(24,wide?Math.min(72,(innerWidth-2*m)/W,p==='gallery'?72:(innerHeight-2*m)/H):(innerWidth-2*m)/W);
+u=Math.max(24,wide?Math.min(72,(innerWidth-2*m)/W,(innerHeight-2*m)/H):(innerWidth-2*m)/W);
 const C=innerWidth/u,y0=wide&&p!=='gallery'?Math.max(.2,(innerHeight/u-H)/2):.4,dx=(C-W)/2-lo(0),dy=y0+3.4-lo(1);
 B.forEach(b=>{b[0]+=dx;b[1]+=dy});
 B.push([(C-W)/2,y0,W,3,`<h1>${p==='home'?'Mahi':names[p]}</h1><p>${slogans[p]}</p>`,'head']);
 const R=Math.max(innerHeight/u,y0+H+(wide?0:1));
 wall.style.fontSize=Math.max(14,Math.min(19,u*.3))+'px';
 wall.textContent='';wall.style.height=R*u+'px';all=[];
+const animateEntrance=firstRender&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const place=(el,x,y,w,h)=>{el.style.cssText=`left:${x*u+3}px;top:${y*u+3}px;width:${w*u-6}px;height:${h*u-6}px`;el.dataset.d=(x+y)/(C+R);wall.append(el);all.push(el)};
 let k=0;
 for(const [x,y,w,h,html,type,to] of B){
 const link=type.includes('nav')||type.includes('feat'),btn=type.includes('pick'),el=document.createElement(link?'a':btn?'button':'div');
 el.className=type;el.innerHTML=html;if(link){const ext=String(to).startsWith('http');el.href=ext?to:url(to);if(ext){el.target='_blank';el.rel='noopener'}}
 place(el,x,y,w,h);
+if(animateEntrance){el.classList.add('intro-in');el.style.animationDelay=`${Math.min(Number(el.dataset.d)*.42,.4)}s`}
 // A missing file must not turn into a broken-image box.
 el.querySelectorAll('img,video').forEach(asset=>asset.addEventListener('error',()=>{
 asset.remove();
@@ -152,6 +158,7 @@ if(!el.textContent.trim()&&!el.querySelector('img,video'))el.remove();
 all.forEach(el=>el.box=[el.offsetTop,el.offsetHeight]);
 wall.querySelectorAll('.carousel').forEach(startCarousel);
 fit();
+firstRender=false;
 }
 // Story and detail boxes grow to show everything in them; whatever sits below moves down.
 function fit(){
@@ -167,8 +174,11 @@ done.push({bottom:top+height,push:push+grown-height});end=Math.max(end,top+push+
 wall.style.height=Math.max(innerHeight,end+32)+'px';
 }
 document.fonts?.ready.then(()=>fit());
-const edge='perspective(600px) rotateY(90deg)';
-const flip=out=>all.map(el=>el.animate(out?[{transform:'none'},{transform:edge}]:[{transform:edge},{transform:'none'}],{duration:240,delay:el.dataset.d*350,fill:'both'}).finished);
+const edge='perspective(900px) rotateY(78deg) translateX(4px) scale(.985)';
+const flip=out=>all.map(el=>el.animate(
+out?[{transform:'none',opacity:1},{transform:edge,opacity:0}]:[{transform:edge,opacity:0},{transform:'none',opacity:1}],
+{duration:320,delay:Number(el.dataset.d)*120,easing:'cubic-bezier(.65,0,.35,1)',fill:'both'}
+).finished);
 let run=0;
 async function go(){const id=++run;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){render();scrollTo(0,0);return}

@@ -176,7 +176,7 @@
         "2nd",
         "place"
       ],
-      "My first case competition, with a team I had just met. As the only technical member, I turned coding concepts into business strategy during a week of late nights. Our anti-AI stance sparked a heated debate with the judges. We approached them afterwards to listen, and they told us they appreciated our conviction.",
+      "My first case competition, with a team I had just met. As the only technical member, I built a full-stack Flask web application that delivers personalized 3-year membership plans based on a client-facing quiz, matching businesses to services aligned with their goals, competing against 13 teams, resulting in earning second place.",
       [
         "Competition photo 1",
         "Competition photo 2",
@@ -295,13 +295,13 @@
     {
       "id": "badminton",
       "title": "Badminton",
-      "text": "I don’t have powerful smashes or great height, so I read the game. In a grade 11 ROPSSAA qualifier, we moved back for deep serves, targeted a weak backhand and used cross-net shots. I reached the quarter-finals in junior girls’ doubles and the finals in senior mixed doubles, then coached a junior team of 30+. I still play with friends for fun.",
+      "text": "I don’t have powerful smashes or great height, so I read the game. Played mixed doubles, qualifying to ROPSSAA Finals in junior year, coached a junior team of 30+ students during senior year. I still play with friends for fun.",
       "links": []
     },
     {
       "id": "painting-nails",
       "title": "Painting and Nails",
-      "text": "I like working with colour and detail. I have painted with acrylics, including a Saraswati paint-by-number, and I enjoy nail art as another small canvas.",
+      "text": "I like working with colour and detail. I have painted with acrylics when I have time to work on a large project. I recently started nail art, giving me a smaller canvas to practise painting and colour theory.",
       "links": [
         [
           "Art page",
@@ -312,7 +312,7 @@
     {
       "id": "baking",
       "title": "Baking and YouTube",
-      "text": "My channel mixes baking, painting and vlogs. It is a creative space, and a way to practise shaping my thoughts in front of a camera.",
+      "text": "During the summer of 2026, I started my Youtube channel. Right now it mostly consists of baking and badminton content. It is a creative space, and a way to practise shaping my thoughts in front of a camera. I'm planning on doing some travel vlogs for 2027.",
       "links": [
         [
           "My channel",
@@ -440,5 +440,63 @@
   "media": {
     "CCNA certificate": "/static/images/photos/CCNA/Cisco%20Certified%20Network%20Associate%20certificate%20%281%29%20%283%29.pdf",
     "CS50x certificate": "/static/images/photos/CS50/CS50x%20%282%29.pdf"
+  },
+  "spotify": {
+    "playlistUrl": "https://open.spotify.com/playlist/1hJzxC43f3l9yweiNiwvSh",
+    "tracks": [
+      "2A5cwtDZpk7RvsPolrF4UL",
+      "1D5L58KLBbceOynTP4DQnY",
+      "2oR7jPvWPC08Su4KYmKR3O",
+      "2fCwv2ppU5nTRTckomIGsd",
+      "0r2JVOjI7H1jhXzXBOorKu",
+      "7cQtGVoPCK9DlspeYjdHOA",
+      "4Aqd89LSf5OnqWGeKO9mP9",
+      "2bAQsNqdo62T8akkIvWzGl",
+      "6vjt2smGK75oc9r2OGFfgp",
+      "6XRMWXhoKNHMaN2nepsarZ",
+      "2F1alKpRT9rPJYy079fRDt",
+      "3B4cjvGlPvyBLNG3AzEgkZ",
+      "4Z5KKoBGxpJo8YbDcGQXd5",
+      "46V2ciN6F5bxjQWityNhkY",
+      "0TKCUjfV3YGuY99MxCKM5w",
+      "48G4rDLisHuVgCKg872Tu5",
+      "7Ldcvhcl4Xj4eOTSWpZus5",
+      "2mwBSO58y92EYmEFpDfmS7",
+      "2mNGL7mZILSqZHxGboJaO9",
+      "32LKwbmh6yVsWoRRF8DIvf",
+      "6LiCNxTWT6gDKE4aYZEObC",
+      "3f8t2LZGYtdNQh8SNEiZcG",
+      "63MOJ9xs6xl3PfjzmzRDKv",
+      "00slEv0AYGnW85H84XsmGz",
+      "5OCJzvD7sykQEKHH7qAC3C",
+      "4ecdsGz3Hg6TKPwQ0ZOdJz",
+      "2aGnaihxhjYe0aNoxIkvtS",
+      "2IVpapKaryZc8YbCkwF0sV",
+      "1scGwkyXNCl19wrBDhnAWg",
+      "2TnmSSPkcPdHYYw2Lu84C1",
+      "2EvGNKagKtvFeZMLjOfgDP",
+      "0Bz7dfqPY4JOGZO3O1j8Wh",
+      "1VWiDyYTrqQhhmnWANWkFa",
+      "2O9bMJticxbQ8FH3NiQ7Xh",
+      "0FrESd7LNffZyGZ37VuSmH",
+      "6UeSC8jEhf9XmUL8EX2rni",
+      "35eeeFZ1sL1tAuu1Te0Vcj",
+      "0mOmaf2ZmkCyE5D8HBq52S",
+      "6JiCWN6LPXxDLwCV9iPJwj",
+      "5JaMKAodzzLdFM2ARRTXb9",
+      "2c7z5oRcPBbqRaBY2mLWcf",
+      "4QdjPwwCCq3ifWVHiRj3jx",
+      "0gWLY9naoQD8EHL1BWWGt6",
+      "0KZi2EIPlUGzm75Mcp9MGo",
+      "4yOhulDn0d2BiIfm0sgZGQ",
+      "43RMan6JJampgJy3u7Dqjj",
+      "4HceynRFeONXIHTq4X1q2N",
+      "2rU33n6Fhd6G1MzYhUj6C5",
+      "2MWLMgTRRnV5cZm9VVYyTh",
+      "5SaKYcCTEdCkacDamzfRfX",
+      "2Ejyg4CavumEr7lFUkk9aF",
+      "7aQCSzhKkeNgZ2RGcimbsh",
+      "4eu27jAU2bbnyHUC3G75U8"
+    ]
   }
 }

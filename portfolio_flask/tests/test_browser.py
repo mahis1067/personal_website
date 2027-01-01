@@ -5,7 +5,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from conftest import PAGES
+from conftest import PAGES, load_content
 
 
 @pytest.mark.parametrize("viewport", [(1440, 1000), (390, 844)], ids=["desktop", "mobile"])
@@ -36,3 +36,22 @@ def test_client_side_navigation_and_back(page, live_server_url, script_errors):
     page.go_back()
     expect(page).to_have_url(live_server_url + "/")
     expect(page.get_by_role("heading", level=1)).to_have_text("Mahi")
+
+
+def test_home_photo_caption_and_first_visit_animation(page, live_server_url, script_errors):
+    page.goto(live_server_url + "/")
+    photo = page.locator("#wall .photo")
+    expect(photo).to_contain_text("Always looking to learn something new :)")
+    expect(page.locator("#wall > .intro-in").first).to_have_css("animation-name", "float-in")
+
+    player = page.locator('iframe[title="Spotify song of the day"]')
+    expect(player).to_have_count(1)
+    song_id = player.get_attribute("src").split("/track/")[1].split("?")[0]
+    assert song_id in load_content()["spotify"]["tracks"]
+    expect(page.get_by_role("link", name="Top 50 playlist")).to_have_attribute(
+        "href", load_content()["spotify"]["playlistUrl"]
+    )
+
+    page.emulate_media(reduced_motion="reduce")
+    page.reload()
+    expect(page.locator("#wall > .intro-in")).to_have_count(0)

@@ -16,7 +16,11 @@ h1,b{display:block;font:700 1.1em/1.25 Manrope,system-ui,sans-serif}
 .nav{background:#e6e0f5;box-shadow:0 6px 0 #8f80bd,0 11px 18px #25223d40;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer}
 .nav{border:6px solid #fff}
 .nav:hover{background:#d9d0f0}
+.intro-in{animation:float-in 650ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes float-in{from{opacity:0;transform:translate3d(0,18px,0) scale(.98)}to{opacity:1;transform:none}}
 .photo{transition:transform .25s}.photo:hover{transform:translateY(-8px)}
+.spotify-player{display:block;width:100%;height:80px;border:0;border-radius:12px;margin:6px 0}
+.spotify-links{font-size:.72em;line-height:1.35}
 button{cursor:pointer}
 .doc{font-size:.8em;padding:14px 18px}
 .doc h2{font:600 2em/1.1 "Playfair Display",Georgia,serif}.doc .hint{color:#6a5f92;font-weight:600;margin:6px 0 2px}
@@ -42,7 +46,7 @@ button{cursor:pointer}
 button[aria-pressed=true]{outline:3px solid var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 ul{padding-left:20px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}body::before{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.intro-in{animation:none!important}body::before{animation:none}}
 .proj{display:flex;flex-direction:column;gap:6px}
 .proj .prev{flex:1;min-height:0;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:4px;background:#f1edfa;color:#6a5f92;font-size:.85em}
 a.proj{transition:transform .25s}a.proj:hover{transform:translateY(-8px)}
