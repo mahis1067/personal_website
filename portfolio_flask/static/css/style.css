@@ -19,8 +19,11 @@ h1,b{display:block;font:700 1.1em/1.25 Manrope,system-ui,sans-serif}
 .intro-in{animation:float-in 650ms cubic-bezier(.2,.8,.2,1) both}
 @keyframes float-in{from{opacity:0;transform:translate3d(0,18px,0) scale(.98)}to{opacity:1;transform:none}}
 .photo{transition:transform .25s}.photo:hover{transform:translateY(-8px)}
-.spotify-player{display:block;width:100%;height:80px;border:0;border-radius:12px;margin:6px 0}
-.spotify-links{font-size:.72em;line-height:1.35}
+.spotify-dock{position:fixed;z-index:8;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));display:grid;gap:6px;padding:8px;background:#fff;border-radius:12px;box-shadow:0 5px 0 #c9c0e2,0 9px 16px #25223d30;color:var(--ink);font:13px/1.35 Manrope,system-ui,sans-serif}
+.spotify-dock-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.spotify-dock-heading span{display:flex;gap:8px}
+.spotify-dock-heading a{color:#3d2d7c;font-size:.8em;font-weight:700;white-space:nowrap}
+.spotify-player{display:block;width:100%;height:80px;border:0;border-radius:12px}
 button{cursor:pointer}
 .doc{font-size:.8em;padding:14px 18px}
 .doc h2{font:600 2em/1.1 "Playfair Display",Georgia,serif}.doc .hint{color:#6a5f92;font-weight:600;margin:6px 0 2px}
@@ -70,7 +73,13 @@ a.proj{transition:transform .25s}a.proj:hover{transform:translateY(-8px)}
 .yt-content iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:4px;background:#241d3d}
 .yt-preview footer{padding:0 16px 16px}
 .yt-original{display:inline-flex;align-items:center;min-height:44px;color:#3d2d7c;font-weight:700}
-@media(max-width:699px){.yt-preview:not(:modal){inset:auto 14px 14px;margin:0}.yt-content{padding:12px}}
+@media(max-width:699px){
+body{padding-bottom:132px}
+.spotify-dock{left:0;right:0;bottom:0;width:100%;padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));border-radius:12px 12px 0 0}
+#links{bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:9}
+.yt-preview:not(:modal){inset:auto 14px 14px;margin:0}
+.yt-content{padding:12px}
+}
 
 .proj:not(:has(.prev)){justify-content:center}
 .attachment{display:block;width:100%;height:auto;margin:8px 0;border-radius:4px}

@@ -11,7 +11,11 @@ const escapeAttr=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const spotify=DATA.spotify;
 const spotifyTracks=spotify.tracks;
 const songOfTheDay=spotifyTracks[Math.floor(Date.now()/86400000)%spotifyTracks.length];
-const spotifyCard=`<b>Song of the day</b><iframe class="spotify-player" title="Spotify song of the day" src="https://open.spotify.com/embed/track/${escapeAttr(songOfTheDay)}?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p class="spotify-links"><a href="${escapeAttr(spotify.playlistUrl)}" target="_blank" rel="noopener">Top 50 playlist ↗</a> · <a href="/ccna">CCNA</a> · <a href="/cs50x">CS50x</a></p>`;
+const spotifyDock=document.createElement('aside');
+spotifyDock.className='spotify-dock';
+spotifyDock.setAttribute('aria-label','My song of the day');
+spotifyDock.innerHTML=`<div class="spotify-dock-heading"><b>My song of the day</b><span><a href="https://open.spotify.com/track/${escapeAttr(songOfTheDay)}" target="_blank" rel="noopener">Full song ↗</a><a href="${escapeAttr(spotify.playlistUrl)}" target="_blank" rel="noopener">Top 50 playlist ↗</a></span></div><iframe class="spotify-player" title="My song of the day" src="https://open.spotify.com/embed/track/${escapeAttr(songOfTheDay)}?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+document.body.append(spotifyDock);
 const image=(src,label,cls='prev')=>src?`<img class="${cls}" src="${escapeAttr(src)}" alt="${escapeAttr(label)}">`:'';
 const attachment=label=>{
 const src=media[label];
@@ -77,8 +81,8 @@ if(page==='home'){
 add([8,2,8,11],[0,0,8,7],image(previews.home,'Mahi Shah')+'<p>Always looking to learn something new :)</p>',previews.home?'t photo proj':'t');
 nav([1,2,6.6,5.4],[0,7.4,3.8,2.6],'projects');nav([1,7.8,6.6,2.6],[0,10.4,3.8,2.4],'experience');nav([1,10.8,6.6,2.2],[0,13.2,3.8,3],'gallery');
 nav([16.4,2,6.6,3.4],[4.2,7.4,3.8,2.6],'resume');nav([16.4,5.8,6.6,3.2],[4.2,10.4,3.8,2.4],'about');
-add([16.4,9.4,6.6,4.2],[4.2,13.2,3.8,4.4],spotifyCard);
-add([1,14,22,1.6],[0,18,8,1.8],contact,'foot')}
+add([16.4,9.4,6.6,3.6],[4.2,13.2,3.8,3],'<b>Certificates</b><p><a href="/ccna">CCNA</a>, Cisco, Jul 2026</p><p><a href="/cs50x">CS50x</a>, Harvard, Sep 2024</p>');
+add([1,13.4,22,1.6],[0,16.5,8,1.8],contact,'foot')}
 if(page==='about'){
 if(previews.about)add([4,0,6.5,9],[.5,0,7,7],image(previews.about,'Mahi Shah'),'t photo proj');
 add([10.8,.8,6,5.4],[0,7.3,8,4.4],'<b>About</b><p>Computer Science Specialist at U of T (2025 to 2029), from Brampton. Dean’s List 2026. Off the keyboard, I play badminton and paint.</p>');

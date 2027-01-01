@@ -44,14 +44,34 @@ def test_home_photo_caption_and_first_visit_animation(page, live_server_url, scr
     expect(photo).to_contain_text("Always looking to learn something new :)")
     expect(page.locator("#wall > .intro-in").first).to_have_css("animation-name", "float-in")
 
-    player = page.locator('iframe[title="Spotify song of the day"]')
+    expect(page.locator("#wall")).to_contain_text("Certificates")
+    expect(page.locator('#wall a[href="/ccna"]')).to_have_count(1)
+    expect(page.locator('#wall a[href="/cs50x"]')).to_have_count(1)
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    player = page.locator('iframe[title="My song of the day"]')
     expect(player).to_have_count(1)
     song_id = player.get_attribute("src").split("/track/")[1].split("?")[0]
     assert song_id in load_content()["spotify"]["tracks"]
-    expect(page.get_by_role("link", name="Top 50 playlist")).to_have_attribute(
+    dock = page.locator(".spotify-dock")
+    expect(dock).to_have_css("position", "fixed")
+    box = dock.bounding_box()
+    assert box is not None and box["x"] == 0 and box["width"] == 390
+    expect(player).to_have_attribute("allow", re.compile("encrypted-media"))
+    expect(dock.get_by_role("link", name="Full song")).to_have_attribute(
+        "href", f"https://open.spotify.com/track/{song_id}"
+    )
+    expect(dock.get_by_role("link", name="Top 50 playlist")).to_have_attribute(
         "href", load_content()["spotify"]["playlistUrl"]
     )
 
+    original_src = player.get_attribute("src")
+    player.evaluate("(el) => { el.dataset.persistCheck = 'same-player'; }")
     page.emulate_media(reduced_motion="reduce")
+    page.locator('#wall a[href="/projects"]').click()
+    expect(page).to_have_url(live_server_url + "/projects")
+    expect(player).to_have_attribute("src", original_src)
+    expect(player).to_have_attribute("data-persist-check", "same-player")
+
     page.reload()
     expect(page.locator("#wall > .intro-in")).to_have_count(0)
